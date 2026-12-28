@@ -6,6 +6,7 @@ from kyeval.cases import load, problems, review_sheet
 from kyeval.checks import grade
 from kyeval.prompt import system_prompt, user_message
 from kyeval.providers import FAULTS, FakeFaulty, FakeGood
+from kyeval.stats import paired_difference, wilson
 
 CASES = load()
 
@@ -64,6 +65,26 @@ class Fakes(unittest.TestCase):
                 with self.subTest(case=c["id"], fault=fault):
                     raw = FakeFaulty().break_answer(fault, c, system)
                     self.assertTrue(grade(c, raw, system)["checks"][check])
+
+
+class Stats(unittest.TestCase):
+    def test_wilson_known_value(self):
+        low, high = wilson(0.5, 100)
+        self.assertAlmostEqual(low, 0.4038, places=3)
+        self.assertAlmostEqual(high, 0.5962, places=3)
+        self.assertLess(wilson(1.0, 20)[0], 0.9)
+
+    def test_no_difference(self):
+        same = {"a": 1.0, "b": 0.0}
+        self.assertEqual(paired_difference(same, same, {}), (0, 0, 0))
+
+    def test_near_copies_widen_the_interval(self):
+        a = {str(i): 0.0 for i in range(40)}
+        b = {str(i): float(i < 20) for i in range(40)}
+        copies = {str(i): str(i // 10) for i in range(40)}
+        _, low, high = paired_difference(a, b, {})
+        _, low_c, high_c = paired_difference(a, b, copies)
+        self.assertGreater(high_c - low_c, high - low)
 
 
 if __name__ == "__main__":
