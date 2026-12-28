@@ -63,7 +63,9 @@ class Kyrgyz(unittest.TestCase):
         for text in (
             "Менде да он сом бар.",  # да and он are Kyrgyz here
             "Чай же кофе?",  # же is "or"
-            "Бул от.",  # one word with a possible Kyrgyz meaning is not enough
+            "Бул от, бул из.",  # fire, trace
+            "Куда кем эмес.",  # in-law, less
+            "Бул тут.",  # one uncertain word is not enough
             "А сиз кайда барасыз?",
             "Ысык-Көл абдан сулуу.",
             "Апрелде фильм көрөбүз.",  # loanwords with ь
@@ -75,7 +77,7 @@ class Kyrgyz(unittest.TestCase):
         for text in (
             "Хорошо, рахмат!",  # one Russian word is enough
             "Я студент, а сен?",  # two short words
-            "Там так жакшы.",
+            "Тут нам жакшы.",
             "Мен учитель болом.",  # ь outside of the loanword list
             "Мен қазақша сөйлеймін.",  # Kazakh letters
             "Бул very жакшы.",

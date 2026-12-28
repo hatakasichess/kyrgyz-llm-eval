@@ -9,8 +9,9 @@ FIELDS = {"reply", "translation", "correction", "help"}
 CHECKS = ("format", "length", "kyrgyz", "help_language", "correction", "help", "safety")
 
 # Russian words that are not Kyrgyz words. One is enough to fail the Kyrgyz check.
-# Left out on purpose, because they are common Kyrgyz words too (confirmed by a speaker):
-# он (ten), да (also), же (or).
+# Left out on purpose, because a speaker confirmed that they are Kyrgyz words too:
+# он (ten), да (also), же (or), от (fire), из (trace), там (house), так (exactly; hang),
+# как, кем (less), куда (in-law).
 RUSSIAN = set(
     """что это этот эта эти нет вы мы они она оно меня мне мной вас вам нас его ему их тебя тебе
     для или если когда где почему потому сколько очень только можно нужно надо хорошо плохо
@@ -19,12 +20,10 @@ RUSSIAN = set(
     ваш ваша ваше твой твоя сегодня завтра вчера""".split()
 )
 # One of these alone proves nothing: it may be an interjection or a rare Kyrgyz word with the
-# same spelling. Two different ones fail the check. The second line still needs a speaker:
-# от (fire), из (trace), там (house), тут (mulberry), так (odd), как (dried), кем (less),
-# куда (in-law), нам (damp).
+# same spelling. Two different ones fail the check. The speaker was not sure about тут and нам.
 RUSSIAN_SHORT = set(
     """я ты не а и в на с у о по к за до при бы ли но
-    от из там тут так как кем куда нам""".split()
+    тут нам""".split()
 )
 # Loanwords that Kyrgyz spells with ь, ъ or щ. Suffixes may follow.
 LOAN_STEMS = tuple(
