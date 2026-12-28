@@ -65,6 +65,11 @@ def problems(cases: list[dict]) -> list[str]:
             bad("the reference fails its own rules")
         if ref and kyrgyz_problem(ref):
             bad(f"reference: {kyrgyz_problem(ref)}")
+        said = [t["text"] for t in c.get("history", []) if t.get("who") == "partner"]
+        if c["category"] in ("conversation", "error"):
+            said.append(c["learner"])
+        for text in filter(kyrgyz_problem, said):
+            bad(f"{text}: {kyrgyz_problem(text)}")
         r = c["review"]
         if r.get("status") not in ("needs_review", "reviewed"):
             bad("unknown review status")

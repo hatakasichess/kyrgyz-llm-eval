@@ -13,6 +13,8 @@ SCENES = {
     "bakery": "You sell bread in a bakery. The learner is a customer.",
     "bus": "You sit next to the learner on a city bus.",
     "pharmacy": "You work in a pharmacy. The learner is a customer.",
+    "library": "You work in a city library. The learner is a visitor.",
+    "phone_call": "You are the learner's friend and you talk on the phone.",
 }
 
 _SYSTEM = """You help a beginner (CEFR level A1) practise spoken Kyrgyz by playing a part in a short scene.

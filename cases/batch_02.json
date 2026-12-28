@@ -1,0 +1,175 @@
+[
+  {
+    "id": "con-007",
+    "category": "conversation",
+    "scene": "library",
+    "help_lang": "ru",
+    "learner": "Мага бул китеп керек.",
+    "gloss": "I need this book.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-008",
+    "category": "conversation",
+    "scene": "phone_call",
+    "help_lang": "en",
+    "history": [
+      {
+        "who": "partner",
+        "text": "Алло! Эмне кылып жатасың?"
+      }
+    ],
+    "learner": "Мен үйдө эс алып жатам.",
+    "gloss": "I am resting at home.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-009",
+    "category": "conversation",
+    "scene": "bakery",
+    "help_lang": "ru",
+    "learner": "Бул нан жумшакпы?",
+    "gloss": "Is this bread soft?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-010",
+    "category": "conversation",
+    "scene": "clothes_shop",
+    "help_lang": "ru",
+    "known_words": [
+      "кызыл",
+      "көк",
+      "ак",
+      "кара",
+      "түс",
+      "көйнөк"
+    ],
+    "learner": "Мага кызыл түс жагат.",
+    "gloss": "I like the colour red.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-011",
+    "category": "conversation",
+    "scene": "bus",
+    "help_lang": "en",
+    "learner": "Кийинки аялдама кайсы?",
+    "gloss": "Which stop is next?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-012",
+    "category": "conversation",
+    "scene": "guesthouse",
+    "help_lang": "en",
+    "learner": "Эртең менен чай ичебизби?",
+    "gloss": "Do we drink tea in the morning? («эртең менен» is \"in the morning\", not \"tomorrow\")",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-013",
+    "category": "conversation",
+    "scene": "pharmacy",
+    "help_lang": "ru",
+    "learner": "Менин тамагым ооруп жатат.",
+    "gloss": "My throat hurts.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-014",
+    "category": "conversation",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "history": [
+      {
+        "who": "partner",
+        "text": "Сенин үй-бүлөң чоңбу?"
+      }
+    ],
+    "learner": "Ооба, биз беш кишибиз.",
+    "gloss": "Yes, there are five of us.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-015",
+    "category": "conversation",
+    "scene": "library",
+    "help_lang": "en",
+    "learner": "Китепкана саат канчада ачылат?",
+    "gloss": "What time does the library open?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  }
+]

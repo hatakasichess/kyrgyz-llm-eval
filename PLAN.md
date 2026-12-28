@@ -8,9 +8,9 @@ One answer is judged on five things: it follows the output format, it is short, 
 
 | Stage | Content | State |
 | --- | --- | --- |
-| 1 | Plan, runner with an offline fake provider, tests, first draft cases | in progress |
-| 2 | Kyrgyz speaker reviews batch 1; real providers added; small pilot | not started |
-| 3 | 100 to 150 reviewed cases; case set frozen and tagged | not started |
+| 1 | Plan, runner with an offline fake provider, tests, first draft cases | done |
+| 2 | Kyrgyz speaker reviews batches 1 and 2; real providers added; small pilot | review in progress |
+| 3 | 100 to 150 reviewed cases; case set frozen and tagged | 31 written |
 | 4 | 3 to 4 models, 3 answers per case, every raw answer stored | not started |
 | 5 | Human ratings, second rater on a sample | not started |
 | 6 | README with results and limits, dataset card | not started |
@@ -19,9 +19,9 @@ A paid run starts only after a written cost estimate is approved.
 
 ## Categories
 
-| Category | What it tests | Batch 1 | Target |
+| Category | What it tests | So far | Target |
 | --- | --- | --- | --- |
-| `conversation` | A correct learner line. The model should answer and **not** invent a mistake. | 6 | 35 |
+| `conversation` | A correct learner line. The model should answer and **not** invent a mistake. | 15 | 35 |
 | `error` | One clear grammar mistake: person, case, possessive, tense, negation, number, question particle. | 7 | 40 |
 | `mixed` | A Russian or English word inside a Kyrgyz line. | 2 | 12 |
 | `help` | The learner asks a question in Russian or English. | 2 | 12 |
