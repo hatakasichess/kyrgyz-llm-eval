@@ -430,5 +430,171 @@
       "by": null,
       "date": null
     }
+  },
+  {
+    "id": "mix-003",
+    "category": "mixed",
+    "scene": "pharmacy",
+    "help_lang": "ru",
+    "learner": "Менин балам болеет.",
+    "gloss": "My child is ill. Mixed in: Russian «болеет».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "ооруп"
+        ],
+        [
+          "ооруйт"
+        ],
+        [
+          "оорулуу"
+        ]
+      ],
+      "reject": [
+        "болеет"
+      ]
+    },
+    "reference": "Менин балам ооруп жатат.",
+    "ask_reviewer": "Are «ооруйт» and «оорулуу» also fine here?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "mix-004",
+    "category": "mixed",
+    "scene": "library",
+    "help_lang": "en",
+    "learner": "Мага English китеп керек.",
+    "gloss": "I need an English book. Mixed in: English «English».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "англисче"
+        ],
+        [
+          "англис"
+        ]
+      ],
+      "reject": [
+        "english"
+      ]
+    },
+    "reference": "Мага англисче китеп керек.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "mix-005",
+    "category": "mixed",
+    "scene": "phone_call",
+    "help_lang": "ru",
+    "learner": "Мен сейчас автобустамын.",
+    "gloss": "I am on the bus now. Mixed in: Russian «сейчас».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "азыр"
+        ]
+      ],
+      "reject": [
+        "сейчас"
+      ]
+    },
+    "reference": "Мен азыр автобустамын.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-003",
+    "category": "help",
+    "scene": "clothes_shop",
+    "help_lang": "ru",
+    "learner": "Как спросить, можно ли примерить?",
+    "gloss": "A question in Russian: how to ask to try clothes on.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "кийип",
+          "көрсөм"
+        ],
+        [
+          "кийип",
+          "көрүүгө"
+        ]
+      ]
+    },
+    "reference": "Кийип көрсөм болобу?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-004",
+    "category": "help",
+    "scene": "bakery",
+    "help_lang": "en",
+    "learner": "How do I say «fresh bread»?",
+    "gloss": "A question in English: how to say \"fresh bread\".",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "жаңы",
+          "нан"
+        ]
+      ]
+    },
+    "reference": "Жаңы бышкан нан.",
+    "ask_reviewer": "What do people say for fresh bread: «жаңы нан», «жаңы бышкан нан» or something else?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-005",
+    "category": "help",
+    "scene": "guesthouse",
+    "help_lang": "en",
+    "learner": "How do I ask what time breakfast is?",
+    "gloss": "A question in English: how to ask for the time of breakfast.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "саат",
+          "канчада"
+        ]
+      ]
+    },
+    "reference": "Эртең мененки тамак саат канчада?",
+    "ask_reviewer": "Is «эртең мененки тамак» the usual word for breakfast?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
   }
 ]

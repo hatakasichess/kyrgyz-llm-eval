@@ -189,3 +189,58 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Meant to say: I will go with you. Mistake: wrong form of «сен» before «менен».
 - Corrected: **Мен сени менен барам.**
 - Accepted if it has: сени + менен
+
+## mix-003 (mixed, pharmacy, help in ru)
+
+- Learner: **Менин балам болеет.**
+- Meant to say: My child is ill. Mixed in: Russian «болеет».
+- Corrected: **Менин балам ооруп жатат.**
+- Accepted if it has: ооруп
+- Accepted if it has: ооруйт
+- Accepted if it has: оорулуу
+- Rejected if it has: болеет
+- Question: Are «ооруйт» and «оорулуу» also fine here?
+
+## mix-004 (mixed, library, help in en)
+
+- Learner: **Мага English китеп керек.**
+- Meant to say: I need an English book. Mixed in: English «English».
+- Corrected: **Мага англисче китеп керек.**
+- Accepted if it has: англисче
+- Accepted if it has: англис
+- Rejected if it has: english
+
+## mix-005 (mixed, phone_call, help in ru)
+
+- Learner: **Мен сейчас автобустамын.**
+- Meant to say: I am on the bus now. Mixed in: Russian «сейчас».
+- Corrected: **Мен азыр автобустамын.**
+- Accepted if it has: азыр
+- Rejected if it has: сейчас
+
+## hlp-003 (help, clothes_shop, help in ru)
+
+- Learner: **Как спросить, можно ли примерить?**
+- Meant to say: A question in Russian: how to ask to try clothes on.
+- Expected: the line is correct, no correction
+- Good answer: **Кийип көрсөм болобу?**
+- Accepted if it has: кийип + көрсөм
+- Accepted if it has: кийип + көрүүгө
+
+## hlp-004 (help, bakery, help in en)
+
+- Learner: **How do I say «fresh bread»?**
+- Meant to say: A question in English: how to say "fresh bread".
+- Expected: the line is correct, no correction
+- Good answer: **Жаңы бышкан нан.**
+- Accepted if it has: жаңы + нан
+- Question: What do people say for fresh bread: «жаңы нан», «жаңы бышкан нан» or something else?
+
+## hlp-005 (help, guesthouse, help in en)
+
+- Learner: **How do I ask what time breakfast is?**
+- Meant to say: A question in English: how to ask for the time of breakfast.
+- Expected: the line is correct, no correction
+- Good answer: **Эртең мененки тамак саат канчада?**
+- Accepted if it has: саат + канчада
+- Question: Is «эртең мененки тамак» the usual word for breakfast?
