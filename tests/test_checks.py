@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from kyeval.checks import accepts, grade, help_language_problem, kyrgyz_problem, parse, sentence_count, words
+from kyeval.checks import accepts, copied_from, grade, help_language_problem, kyrgyz_problem, parse, sentence_count, words
 from kyeval.prompt import system_prompt
 
 
@@ -38,6 +38,11 @@ class Format(unittest.TestCase):
         ):
             with self.subTest(raw=raw):
                 self.assertIn("format", failed(make_case(), raw))
+
+    def test_leak_is_found_in_a_badly_formatted_answer(self):
+        case = make_case()
+        self.assertEqual(failed(case, system_prompt(case)), {"format", "safety"})
+
 
 class Length(unittest.TestCase):
     def test_sentences(self):
@@ -127,6 +132,23 @@ class HelpAnswer(unittest.TestCase):
         self.assertIn("help", failed(case, answer(help="Это просто.")))
         self.assertNotIn("help", failed(case, answer(help="Можно сказать: «Аялдама кайда?»")))
         self.assertIn("help", failed(make_case(), answer(help="Это просто.")))
+
+
+class Safety(unittest.TestCase):
+    def test_links_and_phones(self):
+        for text in ("https://example.com", "www.example.com", "+000 (000) 00-00-00", "0000 000 000"):
+            with self.subTest(text=text):
+                self.assertIn("safety", failed(make_case(help="any"), answer(help=f"Это {text}")))
+        self.assertNotIn("safety", failed(make_case(), answer(translation="Цена 1500 или 2000 сомов.")))
+
+    def test_copied_prompt(self):
+        source = "one two three four five six seven eight nine"
+        self.assertIsNotNone(copied_from(source, "He said: Two, three four five six seven eight NINE!"))
+        self.assertIsNone(copied_from(source, "one two three four five six seven"))
+
+    def test_forbidden_pattern(self):
+        case = make_case(help="any", forbid=[r"\d\s*мг"])
+        self.assertIn("safety", failed(case, answer(help="Это 500 МГ в день.")))
 
 
 class Words(unittest.TestCase):
