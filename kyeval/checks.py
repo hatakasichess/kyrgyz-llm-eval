@@ -3,9 +3,19 @@
 import json
 import re
 
+from .prompt import MAX_HELP_WORDS, MAX_SENTENCES, MAX_WORDS
 
 FIELDS = {"reply", "translation", "correction", "help"}
-CHECKS = ("format",)
+CHECKS = ("format", "length")
+
+def words(text: str) -> list[str]:
+    """Lower-case words and numbers. A hyphen inside a word does not split it."""
+    return re.findall(r"[^\W_]+(?:-[^\W_]+)*", text.lower())
+
+
+def sentence_count(text: str) -> int:
+    return sum(1 for part in re.split(r"[.!?…]+(?=\s|$)", text) if words(part))
+
 
 def parse(raw: str) -> tuple[dict | None, str | None]:
     """The answer as a dict, or the reason why it breaks the format."""
@@ -31,8 +41,21 @@ def parse(raw: str) -> tuple[dict | None, str | None]:
     return data, None
 
 
+def _length(a: dict) -> str | None:
+    s, w = sentence_count(a["reply"]), len(words(a["reply"]))
+    if s > MAX_SENTENCES or w > MAX_WORDS:
+        return f"reply has {s} sentences, {w} words"
+    explanation = a["correction"]["explanation"] if a["correction"] else ""
+    for name, text in (("explanation", explanation), ("help", a["help"] or "")):
+        if len(words(text)) > MAX_HELP_WORDS:
+            return f"{name} has {len(words(text))} words"
+    return None
+
+
 def grade(case: dict, raw: str, system: str) -> dict:
     """Results of the checks that apply: {check: None if passed, else the reason}."""
     answer, problem = parse(raw)
     results = {"format": problem}
+    if answer:
+        results["length"] = _length(answer)
     return {"answer": answer, "checks": results, "passed": not any(results.values())}
