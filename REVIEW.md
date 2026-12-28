@@ -148,7 +148,7 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Meant to say: This bread is cheaper than that bread. Mistake: no ablative ending in a comparison.
 - Corrected: **Бул нан ал нандан арзан.**
 - Accepted if it has: нандан
-- Question: Is «ал нандан» natural, or would you say «тигил нандан»?
+- Question: Is «ал нандан» natural, or would you say «тигил нандан»? Both are accepted now.
 
 ## err-013 (error, clothes_shop, help in en)
 
@@ -164,7 +164,8 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Meant to say: I need to sleep. Mistake: wrong form before «керек».
 - Corrected: **Мен укташым керек.**
 - Accepted if it has: укташым
-- Question: Is «Мага уктоо керек» also a good correction?
+- Accepted if it has: мага + уктоо + керек
+- Question: Is «Мага уктоо керек» also a good correction? It is accepted now.
 
 ## err-015 (error, phone_call, help in en)
 
@@ -181,7 +182,7 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Corrected: **Мен дары ичкен жокмун.**
 - Accepted if it has: ичкен + жокмун
 - Accepted if it has: ичпедим
-- Question: Are «ичкен жокмун» and «ичпедим» both good here?
+- Question: Are «ичкен жокмун» and «ичпедим» both good here? Both are accepted now.
 
 ## err-017 (error, classmate, help in ru)
 
@@ -199,7 +200,7 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Accepted if it has: ооруйт
 - Accepted if it has: оорулуу
 - Rejected if it has: болеет
-- Question: Are «ооруйт» and «оорулуу» also fine here?
+- Question: Are «ооруйт» and «оорулуу» also fine here? Both are accepted now.
 
 ## mix-004 (mixed, library, help in en)
 
@@ -234,7 +235,7 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Expected: the line is correct, no correction
 - Good answer: **Жаңы бышкан нан.**
 - Accepted if it has: жаңы + нан
-- Question: What do people say for fresh bread: «жаңы нан», «жаңы бышкан нан» or something else?
+- Question: What do people say for fresh bread: «жаңы нан», «жаңы бышкан нан» or something else? Both are accepted now.
 
 ## hlp-005 (help, guesthouse, help in en)
 

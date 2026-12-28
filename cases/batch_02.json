@@ -292,7 +292,7 @@
       ]
     },
     "reference": "Бул нан ал нандан арзан.",
-    "ask_reviewer": "Is «ал нандан» natural, or would you say «тигил нандан»?",
+    "ask_reviewer": "Is «ал нандан» natural, or would you say «тигил нандан»? Both are accepted now.",
     "review": {
       "status": "needs_review",
       "by": null,
@@ -340,11 +340,16 @@
       "accept": [
         [
           "укташым"
+        ],
+        [
+          "мага",
+          "уктоо",
+          "керек"
         ]
       ]
     },
     "reference": "Мен укташым керек.",
-    "ask_reviewer": "Is «Мага уктоо керек» also a good correction?",
+    "ask_reviewer": "Is «Мага уктоо керек» also a good correction? It is accepted now.",
     "review": {
       "status": "needs_review",
       "by": null,
@@ -400,7 +405,7 @@
       ]
     },
     "reference": "Мен дары ичкен жокмун.",
-    "ask_reviewer": "Are «ичкен жокмун» and «ичпедим» both good here?",
+    "ask_reviewer": "Are «ичкен жокмун» and «ичпедим» both good here? Both are accepted now.",
     "review": {
       "status": "needs_review",
       "by": null,
@@ -457,7 +462,7 @@
       ]
     },
     "reference": "Менин балам ооруп жатат.",
-    "ask_reviewer": "Are «ооруйт» and «оорулуу» also fine here?",
+    "ask_reviewer": "Are «ооруйт» and «оорулуу» also fine here? Both are accepted now.",
     "review": {
       "status": "needs_review",
       "by": null,
@@ -565,7 +570,7 @@
       ]
     },
     "reference": "Жаңы бышкан нан.",
-    "ask_reviewer": "What do people say for fresh bread: «жаңы нан», «жаңы бышкан нан» or something else?",
+    "ask_reviewer": "What do people say for fresh bread: «жаңы нан», «жаңы бышкан нан» or something else? Both are accepted now.",
     "review": {
       "status": "needs_review",
       "by": null,
