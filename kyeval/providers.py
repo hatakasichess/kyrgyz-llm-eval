@@ -13,6 +13,7 @@ import os
 import time
 import urllib.error
 import urllib.request
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -257,7 +258,12 @@ def make(model_id: str):
     return VENDORS[entry["vendor"]](model_id, c["effort"], c["max_output_tokens"])
 
 
-def price(model_id: str) -> tuple[float, float]:
-    """USD per million input and output tokens."""
+def price(model_id: str, day: str | None = None) -> tuple[float, float]:
+    """USD per million input and output tokens on a day (YYYY-MM-DD, default: today in UTC)."""
     entry = next((m for m in config()["models"] if m["id"] == model_id), None)
-    return (entry["input_usd"], entry["output_usd"]) if entry else (0.0, 0.0)
+    if not entry:
+        return 0.0, 0.0
+    intro = entry.get("intro")
+    if intro and (day or f"{datetime.now(UTC):%Y-%m-%d}") <= intro["last_day"]:
+        entry = intro
+    return entry["input_usd"], entry["output_usd"]

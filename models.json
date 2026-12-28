@@ -29,7 +29,8 @@
       "vendor": "google",
       "input_usd": 1.50,
       "output_usd": 7.50,
-      "source": "https://aistudio.google.com/docs/pricing (price from 2027-01-01; half of it before)"
+      "intro": {"last_day": "2026-12-31", "input_usd": 0.75, "output_usd": 3.75},
+      "source": "https://aistudio.google.com/docs/pricing"
     }
   ]
 }

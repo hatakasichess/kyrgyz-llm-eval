@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from kyeval.__main__ import main
-from kyeval.providers import VENDORS, RequestFailed, config, load_env, make
+from kyeval.providers import VENDORS, RequestFailed, config, load_env, make, price
 
 RESPONSES = {
     "anthropic": {
@@ -106,6 +106,12 @@ class Setup(unittest.TestCase):
         with mock.patch.dict(os.environ, KEYS):
             for m in config()["models"]:
                 self.assertEqual(make(m["id"]).vendor, m["vendor"])
+
+    def test_introductory_price_ends_on_its_last_day(self):
+        self.assertEqual(price("gemini-3.8-flash", "2026-12-31"), (0.75, 3.75))
+        self.assertEqual(price("gemini-3.8-flash", "2027-01-01"), (1.5, 7.5))
+        self.assertEqual(price("gemini-3.5-flash-lite", "2026-12-31"), price("gemini-3.5-flash-lite", "2027-01-01"))
+        self.assertEqual(price("fake-good"), (0, 0))
 
     def test_missing_key(self):
         with mock.patch.dict(os.environ, {}, clear=True), self.assertRaisesRegex(RequestFailed, "is not set"):
