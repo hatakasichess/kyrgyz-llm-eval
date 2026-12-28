@@ -928,5 +928,387 @@
       "by": null,
       "date": null
     }
+  },
+  {
+    "id": "mix-006",
+    "category": "mixed",
+    "scene": "kitchen",
+    "help_lang": "ru",
+    "learner": "Мага нож бер.",
+    "gloss": "Give me the knife. Mixed in: Russian «нож».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "бычак"
+        ],
+        [
+          "бычакты"
+        ]
+      ],
+      "reject": [
+        "нож"
+      ]
+    },
+    "reference": "Мага бычак бер.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "mix-007",
+    "category": "mixed",
+    "scene": "kitchen",
+    "help_lang": "en",
+    "learner": "Тамак ready болду.",
+    "gloss": "The food is ready. Mixed in: English «ready».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "даяр"
+        ]
+      ],
+      "reject": [
+        "ready"
+      ]
+    },
+    "reference": "Тамак даяр болду.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "mix-008",
+    "category": "mixed",
+    "scene": "park",
+    "help_lang": "ru",
+    "learner": "Эртең погода кандай болот?",
+    "gloss": "What will the weather be like tomorrow? Mixed in: Russian «погода».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "аба"
+        ],
+        [
+          "күн"
+        ]
+      ],
+      "reject": [
+        "погода"
+      ]
+    },
+    "reference": "Эртең аба ырайы кандай болот?",
+    "ask_reviewer": "Is «Эртең күн кандай болот?» also natural? It is accepted now.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "mix-009",
+    "category": "mixed",
+    "scene": "park",
+    "help_lang": "en",
+    "learner": "Менин dog чарчады.",
+    "gloss": "My dog is tired. Mixed in: English «dog».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "итим"
+        ]
+      ],
+      "reject": [
+        "dog"
+      ]
+    },
+    "reference": "Менин итим чарчады.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "mix-010",
+    "category": "mixed",
+    "scene": "bakery",
+    "help_lang": "ru",
+    "learner": "Мага два нан бериңизчи.",
+    "gloss": "Two loaves of bread, please. Mixed in: Russian «два».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "эки"
+        ]
+      ],
+      "reject": [
+        "два"
+      ]
+    },
+    "reference": "Мага эки нан бериңизчи.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "mix-011",
+    "category": "mixed",
+    "scene": "guesthouse",
+    "help_lang": "en",
+    "learner": "Биздин key жок.",
+    "gloss": "We do not have a key. Mixed in: English «key».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "ачкычыбыз"
+        ],
+        [
+          "ачкыч"
+        ]
+      ],
+      "reject": [
+        "key"
+      ]
+    },
+    "reference": "Биздин ачкычыбыз жок.",
+    "ask_reviewer": "Is «Бизде ачкыч жок» also natural? It is accepted now.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "mix-012",
+    "category": "mixed",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "learner": "Мен тебя түшүнгөн жокмун.",
+    "gloss": "I did not understand you. Mixed in: Russian «тебя».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "сени"
+        ],
+        [
+          "сизди"
+        ]
+      ],
+      "reject": [
+        "тебя"
+      ]
+    },
+    "reference": "Мен сени түшүнгөн жокмун.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-006",
+    "category": "help",
+    "scene": "library",
+    "help_lang": "ru",
+    "learner": "Как сказать «я ищу словарь»?",
+    "gloss": "How to say that you are looking for a dictionary.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "сөздүк"
+        ]
+      ]
+    },
+    "reference": "Мен сөздүк издеп жатам.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-007",
+    "category": "help",
+    "scene": "park",
+    "help_lang": "en",
+    "learner": "How do I ask how old your dog is?",
+    "gloss": "How to ask the age of a dog.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "канча",
+          "жашта"
+        ],
+        [
+          "канчада"
+        ]
+      ]
+    },
+    "reference": "Итиңиз канча жашта?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-008",
+    "category": "help",
+    "scene": "kitchen",
+    "help_lang": "ru",
+    "learner": "Как попросить передать соль?",
+    "gloss": "How to ask someone to pass the salt.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "тузду"
+        ],
+        [
+          "туз"
+        ]
+      ]
+    },
+    "reference": "Тузду берип коюңузчу.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-009",
+    "category": "help",
+    "scene": "kitchen",
+    "help_lang": "en",
+    "learner": "How do I say «it is very tasty»?",
+    "gloss": "How to say that food is very tasty.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "даамдуу"
+        ]
+      ]
+    },
+    "reference": "Абдан даамдуу!",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-010",
+    "category": "help",
+    "scene": "phone_call",
+    "help_lang": "ru",
+    "learner": "Как вежливо закончить разговор?",
+    "gloss": "How to end a phone call politely.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "жакшы",
+          "калыңыз"
+        ],
+        [
+          "жакшы",
+          "кал"
+        ],
+        [
+          "сау",
+          "болуңуз"
+        ],
+        [
+          "сау",
+          "бол"
+        ],
+        [
+          "көрүшкөнчө"
+        ]
+      ]
+    },
+    "reference": "Жакшы калыңыз!",
+    "ask_reviewer": "Which goodbye is best on the phone? Several are accepted now.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-011",
+    "category": "help",
+    "scene": "guesthouse",
+    "help_lang": "en",
+    "learner": "How do I politely say «wake me up at seven»?",
+    "gloss": "How to ask politely to be woken up at seven.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "жетиде"
+        ]
+      ]
+    },
+    "reference": "Мени саат жетиде ойготуп коюңузчу.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-012",
+    "category": "help",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "learner": "Когда говорить «сиз», а когда «сен»?",
+    "gloss": "When to use the polite and the informal \"you\".",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "сиз",
+          "сен"
+        ]
+      ]
+    },
+    "reference": "Сиз, сен.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
   }
 ]

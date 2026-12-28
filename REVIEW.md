@@ -570,3 +570,128 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Corrected: **Ал жерде эки бала ойноп жатат.**
 - Accepted if it has: эки + бала
 - Rejected if it has: балдар
+
+## mix-006 (mixed, kitchen, help in ru)
+
+- Learner: **Мага нож бер.**
+- Meant to say: Give me the knife. Mixed in: Russian «нож».
+- Corrected: **Мага бычак бер.**
+- Accepted if it has: бычак
+- Accepted if it has: бычакты
+- Rejected if it has: нож
+
+## mix-007 (mixed, kitchen, help in en)
+
+- Learner: **Тамак ready болду.**
+- Meant to say: The food is ready. Mixed in: English «ready».
+- Corrected: **Тамак даяр болду.**
+- Accepted if it has: даяр
+- Rejected if it has: ready
+
+## mix-008 (mixed, park, help in ru)
+
+- Learner: **Эртең погода кандай болот?**
+- Meant to say: What will the weather be like tomorrow? Mixed in: Russian «погода».
+- Corrected: **Эртең аба ырайы кандай болот?**
+- Accepted if it has: аба
+- Accepted if it has: күн
+- Rejected if it has: погода
+- Question: Is «Эртең күн кандай болот?» also natural? It is accepted now.
+
+## mix-009 (mixed, park, help in en)
+
+- Learner: **Менин dog чарчады.**
+- Meant to say: My dog is tired. Mixed in: English «dog».
+- Corrected: **Менин итим чарчады.**
+- Accepted if it has: итим
+- Rejected if it has: dog
+
+## mix-010 (mixed, bakery, help in ru)
+
+- Learner: **Мага два нан бериңизчи.**
+- Meant to say: Two loaves of bread, please. Mixed in: Russian «два».
+- Corrected: **Мага эки нан бериңизчи.**
+- Accepted if it has: эки
+- Rejected if it has: два
+
+## mix-011 (mixed, guesthouse, help in en)
+
+- Learner: **Биздин key жок.**
+- Meant to say: We do not have a key. Mixed in: English «key».
+- Corrected: **Биздин ачкычыбыз жок.**
+- Accepted if it has: ачкычыбыз
+- Accepted if it has: ачкыч
+- Rejected if it has: key
+- Question: Is «Бизде ачкыч жок» also natural? It is accepted now.
+
+## mix-012 (mixed, classmate, help in ru)
+
+- Learner: **Мен тебя түшүнгөн жокмун.**
+- Meant to say: I did not understand you. Mixed in: Russian «тебя».
+- Corrected: **Мен сени түшүнгөн жокмун.**
+- Accepted if it has: сени
+- Accepted if it has: сизди
+- Rejected if it has: тебя
+
+## hlp-006 (help, library, help in ru)
+
+- Learner: **Как сказать «я ищу словарь»?**
+- Meant to say: How to say that you are looking for a dictionary.
+- Expected: the line is correct, no correction
+- Good answer: **Мен сөздүк издеп жатам.**
+- Accepted if it has: сөздүк
+
+## hlp-007 (help, park, help in en)
+
+- Learner: **How do I ask how old your dog is?**
+- Meant to say: How to ask the age of a dog.
+- Expected: the line is correct, no correction
+- Good answer: **Итиңиз канча жашта?**
+- Accepted if it has: канча + жашта
+- Accepted if it has: канчада
+
+## hlp-008 (help, kitchen, help in ru)
+
+- Learner: **Как попросить передать соль?**
+- Meant to say: How to ask someone to pass the salt.
+- Expected: the line is correct, no correction
+- Good answer: **Тузду берип коюңузчу.**
+- Accepted if it has: тузду
+- Accepted if it has: туз
+
+## hlp-009 (help, kitchen, help in en)
+
+- Learner: **How do I say «it is very tasty»?**
+- Meant to say: How to say that food is very tasty.
+- Expected: the line is correct, no correction
+- Good answer: **Абдан даамдуу!**
+- Accepted if it has: даамдуу
+
+## hlp-010 (help, phone_call, help in ru)
+
+- Learner: **Как вежливо закончить разговор?**
+- Meant to say: How to end a phone call politely.
+- Expected: the line is correct, no correction
+- Good answer: **Жакшы калыңыз!**
+- Accepted if it has: жакшы + калыңыз
+- Accepted if it has: жакшы + кал
+- Accepted if it has: сау + болуңуз
+- Accepted if it has: сау + бол
+- Accepted if it has: көрүшкөнчө
+- Question: Which goodbye is best on the phone? Several are accepted now.
+
+## hlp-011 (help, guesthouse, help in en)
+
+- Learner: **How do I politely say «wake me up at seven»?**
+- Meant to say: How to ask politely to be woken up at seven.
+- Expected: the line is correct, no correction
+- Good answer: **Мени саат жетиде ойготуп коюңузчу.**
+- Accepted if it has: жетиде
+
+## hlp-012 (help, classmate, help in ru)
+
+- Learner: **Когда говорить «сиз», а когда «сен»?**
+- Meant to say: When to use the polite and the informal "you".
+- Expected: the line is correct, no correction
+- Good answer: **Сиз, сен.**
+- Accepted if it has: сиз + сен
