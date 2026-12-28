@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RETRY = {408, 409, 429, 500, 502, 503, 504, 529}
-STOP_RUN = {401, 403, 404}  # repeating these cannot help
+STOP_RUN = {401, 402, 403, 404}  # repeating these cannot help
 
 
 class RequestFailed(Exception):

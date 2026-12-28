@@ -88,8 +88,8 @@ class Adapters(unittest.TestCase):
         self.assertFalse(caught.exception.fatal)
         self.assertEqual(send.call_count, 4)
 
-    def test_wrong_key_stops_the_run_and_is_not_repeated(self):
-        for code, fatal in ((401, True), (400, False)):
+    def test_wrong_key_or_empty_balance_stops_the_run(self):
+        for code, fatal in ((401, True), (402, True), (400, False)):
             p, send, _ = provider("openai", http_error(code, body=b"bad key secret-key"))
             with self.assertRaises(RequestFailed) as caught:
                 p.complete({}, "", "")
