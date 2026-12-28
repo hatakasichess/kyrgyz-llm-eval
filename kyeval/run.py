@@ -7,6 +7,7 @@ import time
 from collections import defaultdict
 from datetime import datetime, timezone
 from functools import cache
+from itertools import combinations
 from pathlib import Path
 from statistics import median
 
@@ -222,3 +223,60 @@ def pct(r: dict) -> str:
     if r["rate"] is None:
         return "no answers"
     return f"{r['rate']:.0%} ({r['ci95'][0]:.0%} to {r['ci95'][1]:.0%})"
+
+
+def _tables(runs: list[dict], part: str) -> list[str]:
+    names = [s["model"] for s in runs]
+    head = ["| | " + " | ".join(names) + " |", "| --- |" + " --- |" * len(names)]
+    n = runs[0][part]["overall"]["cases"]
+    out = [*head, f"| All checks passed, {n} cases | " + " | ".join(pct(s[part]["overall"]) for s in runs) + " |"]
+    for k in runs[0][part]["categories"]:
+        rates = [s[part]["categories"][k] for s in runs]
+        out.append(f"| `{k}`, {rates[0]['cases']} cases | " + " | ".join(map(pct, rates)) + " |")
+    out += ["", "Answers that passed each check:", "", *head]
+    for k in CHECKS:
+        out.append(f"| `{k}` | " + " | ".join("{passed}/{of}".format(**s[part]["checks"][k]) for s in runs) + " |")
+    return out
+
+
+def report(folders: list[Path]) -> str:
+    """Markdown with reviewed cases first and drafts kept apart."""
+    runs = [read_json(f / "summary.json") for f in folders]
+    if len({s["scored_digest"] for s in runs}) > 1:
+        raise ValueError("the runs do not have the same cases")
+    out = ["# Automatic checks", ""]
+    if any(s["model"].startswith("fake") for s in runs):
+        out += ["**Offline fakes: these numbers test the pipeline, not a model.**", ""]
+    out += ["Pass rates with 95% intervals. They do not show that the Kyrgyz is good: only human ratings can.", ""]
+    out += ["## Cases checked by a person", ""]
+    if runs[0]["reviewed"]["overall"]["cases"]:
+        out += _tables(runs, "reviewed")
+        pairs = list(combinations(folders, 2))
+        if pairs:
+            level = 1 - 0.05 / len(pairs)
+            out += ["", f"Differences on the same cases ({level:.1%} intervals, widened for {len(pairs)} comparison(s)):", ""]
+            for a, b in pairs:
+                try:
+                    d = compare(a, b, level)
+                except ValueError as err:
+                    out.append(f"- Not compared: {err}")
+                    continue
+                verdict = "separated" if d["low"] > 0 or d["high"] < 0 else "not separated"
+                out.append(
+                    f"- {d['second']} minus {d['first']}: {100 * d['difference']:+.0f} points "
+                    f"({100 * d['low']:+.0f} to {100 * d['high']:+.0f}), {verdict}"
+                )
+    else:
+        out.append("None yet.")
+    if runs[0]["drafts"]["overall"]["cases"]:
+        out += ["", "## Drafts, not checked by a Kyrgyz speaker", ""]
+        out += ["A failure here can be a mistake in the case. Do not quote these numbers as results.", ""]
+        out += _tables(runs, "drafts")
+    out += ["", "## Runs", "", "| Model | Started | Answers | Errors | Cost | Median time | Commit |", "| --- |" + " --- |" * 6]
+    for s in runs:
+        ms = "" if s["median_ms"] is None else f"{s['median_ms'] / 1000:.1f} s"
+        out.append(
+            f"| {s['model']} | {s['started']} | {s['answers']}/{s['expected_answers']} | {s['errors']} "
+            f"| ${s['usd']:.2f} | {ms} | `{s['commit']}` |"
+        )
+    return "\n".join(out) + "\n"

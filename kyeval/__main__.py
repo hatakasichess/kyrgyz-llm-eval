@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .cases import load, problems, review_sheet, unreviewed
 from .providers import FAKES, RequestFailed, config, load_env, make
-from .run import compare, estimate, pct, read_json, resume, run, score
+from .run import compare, estimate, pct, read_json, report, resume, run, score
 
 
 def show(s: dict) -> None:
@@ -47,6 +47,8 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("first", type=Path)
     p.add_argument("second", type=Path)
     p.add_argument("--level", type=float, default=0.95)
+    p = sub.add_parser("report", help="Markdown report of one or more runs")
+    p.add_argument("runs", type=Path, nargs="+")
     return parser
 
 
@@ -109,6 +111,8 @@ def main(argv: list[str] | None = None) -> int:
                 f"{r['second']} minus {r['first']}: {100 * r['difference']:+.1f} points "
                 f"({r['level']:.0%} interval {100 * r['low']:+.1f} to {100 * r['high']:+.1f}), reviewed cases only"
             )
+        elif args.command == "report":
+            print(report(args.runs), end="")
     except (ValueError, RequestFailed) as err:
         print(f"Stopped: {err}")
         return 1

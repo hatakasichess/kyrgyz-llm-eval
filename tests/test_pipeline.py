@@ -8,7 +8,7 @@ from kyeval.cases import load, problems, review_sheet
 from kyeval.checks import grade
 from kyeval.prompt import system_prompt, user_message
 from kyeval.providers import FAULTS, FakeFaulty, FakeGood, RequestFailed, config
-from kyeval.run import compare, estimate, read_lines, resume, run, score
+from kyeval.run import compare, estimate, read_lines, report, resume, run, score
 from kyeval.stats import paired_difference, wilson
 
 CASES = load()
@@ -165,6 +165,15 @@ class Runs(unittest.TestCase):
         self.assertEqual(compare(self.dir / "a", self.dir / "b")["difference"], -1)
         with self.assertRaisesRegex(ValueError, "scored_digest"):
             compare(self.dir / "a", self.dir / "c")
+
+    def test_report_marks_fakes_and_keeps_drafts_apart(self):
+        run(FakeGood(), CASES, self.dir / "a")
+        run(FakeFaulty(), CASES, self.dir / "b")
+        text = report([self.dir / "a", self.dir / "b"])
+        self.assertIn("not a model", text)
+        self.assertIn("fake-faulty minus fake-good: -100 points", text)
+        if any(c["review"]["status"] != "reviewed" for c in CASES):
+            self.assertLess(text.index("## Cases checked by a person"), text.index("## Drafts"))
 
     def test_estimate_grows_with_repeats(self):
         model = config()["models"][0]["id"]
