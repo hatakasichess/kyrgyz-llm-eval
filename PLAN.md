@@ -8,14 +8,14 @@ One answer is judged on five things: it follows the output format, it is short, 
 
 | Stage | Content | State |
 | --- | --- | --- |
-| 1 | Plan, runner with an offline fake provider, tests, first draft cases | done |
-| 2 | Kyrgyz speaker reviews batches 1 and 2; real providers added; small pilot | review in progress |
-| 3 | 100 to 150 reviewed cases; case set frozen and tagged | 125 written |
+| 1 | Plan, runner with offline fake providers, tests | done |
+| 2 | Adapters for real models, cost limit, resume, reports, blind rating sheets | done, tested without the network |
+| 3 | 125 cases written; all reviewed by a Kyrgyz speaker; case set frozen and tagged | written, 14 reviewed |
 | 4 | 3 to 4 models, 3 answers per case, every raw answer stored | not started |
 | 5 | Human ratings, second rater on a sample | not started |
-| 6 | README with results and limits, dataset card | not started |
+| 6 | README with results and limits, final dataset card | card drafted |
 
-A paid run starts only after a written cost estimate is approved.
+A paid run starts only after a written cost estimate is approved. The command also needs a spending limit (`--max-usd`).
 
 ## Categories
 
@@ -54,6 +54,8 @@ Cases are JSON arrays in `cases/*.json`. `python -m kyeval validate` checks them
 | `review` | `status` (`needs_review`, `reviewed`), `by`, `date`, optional `note` with what the reviewer said |
 
 A case becomes `reviewed` only after a person has checked that case. An agent may write the answer down, but it never decides it.
+
+**Reviewed cases are the result. Drafts are not.** Every summary and report counts the two groups apart, and rating sheets contain reviewed cases only. A later review does not need new model answers: `kyeval score` uses the latest review as long as the text shown to the model is the same.
 
 ## What the model gets and returns
 
@@ -101,6 +103,8 @@ A second native speaker rates at least 30% of the answers, chosen at random with
 
 ## Comparing models
 
+- Models: `claude-haiku-5-5`, `gpt-6-luna`, `gemini-3.5-flash-lite` and `gemini-3.8-flash`. The first three are the cheapest current model of each vendor or close to it, because a language app pays for every reply. The fourth costs more and shows what a higher price buys. `models.json` holds the list and the prices.
+- Thinking effort is set to `low` for all, because a partner in a conversation has to answer quickly. The vendors define the level differently, so it is the same setting, not the same amount of thinking. Temperature is not set.
 - Same cases, same prompt, same limits. Each run stores the exact model ID, settings, date, prompt hash, case hash and git commit.
 - 3 answers per case, because models do not always answer the same way. The unit is the case: its score is the mean of its answers.
 - Pass rates get a 95% Wilson interval. `n` is the number of independent case groups, not the number of answers.
