@@ -352,5 +352,581 @@
       "by": null,
       "date": null
     }
+  },
+  {
+    "id": "err-018",
+    "category": "error",
+    "scene": "park",
+    "help_lang": "ru",
+    "learner": "Балдар парк ойноп жатат.",
+    "gloss": "The children are playing in the park. Mistake: no locative ending.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "паркта"
+        ]
+      ]
+    },
+    "reference": "Балдар паркта ойноп жатат.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-019",
+    "category": "error",
+    "scene": "park",
+    "help_lang": "en",
+    "learner": "Бул менин досум ити.",
+    "gloss": "This is my friend's dog. Mistake: no genitive ending.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "досумдун",
+          "ити"
+        ]
+      ]
+    },
+    "reference": "Бул менин досумдун ити.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-020",
+    "category": "error",
+    "scene": "kitchen",
+    "help_lang": "ru",
+    "learner": "Мен сага жардам берет.",
+    "gloss": "I will help you. Mistake: verb in the third person.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "берем"
+        ]
+      ]
+    },
+    "reference": "Мен сага жардам берем.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-021",
+    "category": "error",
+    "scene": "kitchen",
+    "help_lang": "en",
+    "learner": "Мен пияз кесет жатам.",
+    "gloss": "I am cutting onions. Mistake: wrong verb form before «жатам».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "кесип",
+          "жатам"
+        ],
+        [
+          "кесип",
+          "жатамын"
+        ]
+      ]
+    },
+    "reference": "Мен пияз кесип жатам.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-022",
+    "category": "error",
+    "scene": "library",
+    "help_lang": "ru",
+    "learner": "Сиз бул китепти окудуңбу?",
+    "gloss": "Have you read this book? Mistake: polite pronoun with an informal verb.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "сиз",
+          "окудуңузбу"
+        ],
+        [
+          "сен",
+          "окудуңбу"
+        ]
+      ]
+    },
+    "reference": "Сиз бул китепти окудуңузбу?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-023",
+    "category": "error",
+    "scene": "library",
+    "help_lang": "en",
+    "learner": "Мен китепти досум бердим.",
+    "gloss": "I gave the book to my friend. Mistake: no dative ending.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "досума"
+        ]
+      ]
+    },
+    "reference": "Мен китепти досума бердим.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-024",
+    "category": "error",
+    "scene": "bus",
+    "help_lang": "ru",
+    "learner": "Сабак кийин үйгө барам.",
+    "gloss": "I go home after the lesson. Mistake: no ablative ending before «кийин».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "сабактан",
+          "кийин"
+        ]
+      ]
+    },
+    "reference": "Сабактан кийин үйгө барам.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-025",
+    "category": "error",
+    "scene": "bus",
+    "help_lang": "en",
+    "learner": "Бул автобус вокзал чейин барабы?",
+    "gloss": "Does this bus go as far as the station? Mistake: no dative ending before «чейин».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "вокзалга",
+          "чейин"
+        ],
+        [
+          "вокзалга"
+        ]
+      ]
+    },
+    "reference": "Бул автобус вокзалга чейин барабы?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-026",
+    "category": "error",
+    "scene": "pharmacy",
+    "help_lang": "ru",
+    "learner": "Бул дары балдарга үчүн.",
+    "gloss": "This medicine is for children. Mistake: dative ending before «үчүн».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "балдар",
+          "үчүн"
+        ]
+      ]
+    },
+    "reference": "Бул дары балдар үчүн.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-027",
+    "category": "error",
+    "scene": "pharmacy",
+    "help_lang": "en",
+    "learner": "Менин башы ооруп жатат.",
+    "gloss": "My head hurts. Mistake: the ending says \"his\" or \"her\".",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "башым"
+        ]
+      ]
+    },
+    "reference": "Менин башым ооруп жатат.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-028",
+    "category": "error",
+    "scene": "clothes_shop",
+    "help_lang": "ru",
+    "learner": "Мага көбүрөөк арзан шым керек.",
+    "gloss": "I need cheaper trousers. Mistake: a separate word instead of the comparative ending.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "арзаныраак"
+        ]
+      ],
+      "reject": [
+        "көбүрөөк"
+      ]
+    },
+    "reference": "Мага арзаныраак шым керек.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-029",
+    "category": "error",
+    "scene": "clothes_shop",
+    "help_lang": "en",
+    "learner": "Мага бул түс жагат эмес.",
+    "gloss": "I do not like this colour. Mistake: negation with a separate word.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "жакпайт"
+        ]
+      ],
+      "reject": [
+        "эмес"
+      ]
+    },
+    "reference": "Мага бул түс жакпайт.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-030",
+    "category": "error",
+    "scene": "bakery",
+    "help_lang": "ru",
+    "learner": "Мен эки нан сатып алдык.",
+    "gloss": "I bought two loaves of bread. Mistake: the verb says \"we\".",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "алдым"
+        ],
+        [
+          "биз",
+          "алдык"
+        ]
+      ]
+    },
+    "reference": "Мен эки нан сатып алдым.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-031",
+    "category": "error",
+    "scene": "bakery",
+    "help_lang": "en",
+    "learner": "Бул нан кечээки бы?",
+    "gloss": "Is this yesterday's bread? Mistake: the question particle is separate and has the wrong vowel.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "кечээкиби"
+        ]
+      ]
+    },
+    "reference": "Бул нан кечээкиби?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-032",
+    "category": "error",
+    "scene": "guesthouse",
+    "help_lang": "ru",
+    "learner": "Биз саат сегиз келебиз.",
+    "gloss": "We will come at eight o'clock. Mistake: no locative ending in the time.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "сегизде"
+        ]
+      ]
+    },
+    "reference": "Биз саат сегизде келебиз.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-033",
+    "category": "error",
+    "scene": "guesthouse",
+    "help_lang": "en",
+    "learner": "Менин күйөө чарчады.",
+    "gloss": "My husband is tired. Mistake: no possessive ending.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "күйөөм"
+        ]
+      ]
+    },
+    "reference": "Менин күйөөм чарчады.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-034",
+    "category": "error",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "learner": "Мен эки курста окуйм.",
+    "gloss": "I am a second-year student. Mistake: cardinal number instead of ordinal.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "экинчи"
+        ]
+      ]
+    },
+    "reference": "Мен экинчи курста окуйм.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-035",
+    "category": "error",
+    "scene": "classmate",
+    "help_lang": "en",
+    "learner": "Мен кыргызча сүйлөө алам.",
+    "gloss": "I can speak Kyrgyz. Mistake: wrong verb form before «алам».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "сүйлөй",
+          "алам"
+        ],
+        [
+          "сүйлөй",
+          "аламын"
+        ]
+      ]
+    },
+    "reference": "Мен кыргызча сүйлөй алам.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-036",
+    "category": "error",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "learner": "Эгер сен келсе, мен кубанам.",
+    "gloss": "If you come, I will be glad. Mistake: conditional in the third person.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "келсең"
+        ]
+      ]
+    },
+    "reference": "Эгер сен келсең, мен кубанам.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-037",
+    "category": "error",
+    "scene": "phone_call",
+    "help_lang": "ru",
+    "learner": "Сен азыр эмне кылып жатат?",
+    "gloss": "What are you doing now? Mistake: verb in the third person.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "жатасың"
+        ],
+        [
+          "ал",
+          "жатат"
+        ]
+      ]
+    },
+    "reference": "Сен азыр эмне кылып жатасың?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-038",
+    "category": "error",
+    "scene": "phone_call",
+    "help_lang": "en",
+    "learner": "Кел, биз киного барат!",
+    "gloss": "Come on, let's go to the cinema! Mistake: third person instead of \"let's\".",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "баралы"
+        ],
+        [
+          "баралык"
+        ],
+        [
+          "барабыз"
+        ]
+      ]
+    },
+    "reference": "Кел, киного баралы!",
+    "ask_reviewer": "Is «барабыз» also fine here? It is accepted now.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-039",
+    "category": "error",
+    "scene": "kitchen",
+    "help_lang": "ru",
+    "learner": "Муздаткычтын сүт бар.",
+    "gloss": "There is milk in the fridge. Mistake: genitive instead of locative.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "муздаткычта"
+        ]
+      ]
+    },
+    "reference": "Муздаткычта сүт бар.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-040",
+    "category": "error",
+    "scene": "park",
+    "help_lang": "en",
+    "learner": "Ал жерде эки балдар ойноп жатат.",
+    "gloss": "Two children are playing there. Mistake: plural ending after a number.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "эки",
+          "бала"
+        ]
+      ],
+      "reject": [
+        "балдар"
+      ]
+    },
+    "reference": "Ал жерде эки бала ойноп жатат.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
   }
 ]
