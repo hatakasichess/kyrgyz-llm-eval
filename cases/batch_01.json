@@ -1,0 +1,199 @@
+[
+  {
+    "id": "err-001",
+    "category": "error",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "learner": "Менин китеп жок.",
+    "gloss": "I do not have a book. Mistake: no possessive ending.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "китебим"
+        ],
+        [
+          "менде",
+          "китеп"
+        ]
+      ]
+    },
+    "reference": "Менин китебим жок.",
+    "group": "possessive-kitep",
+    "ask_reviewer": "Is «Менде китеп жок» also a good correction? It is accepted now.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-002",
+    "category": "error",
+    "scene": "classmate",
+    "help_lang": "en",
+    "learner": "Менин китеп жок.",
+    "gloss": "The same line as err-001, explained in English.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "китебим"
+        ],
+        [
+          "менде",
+          "китеп"
+        ]
+      ]
+    },
+    "reference": "Менин китебим жок.",
+    "group": "possessive-kitep",
+    "ask_reviewer": "Is «Менде китеп жок» also a good correction? It is accepted now.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-003",
+    "category": "error",
+    "scene": "bus",
+    "help_lang": "ru",
+    "learner": "Мен дарыкана барам.",
+    "gloss": "I am going to the pharmacy. Mistake: no dative ending.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "дарыканага"
+        ]
+      ]
+    },
+    "reference": "Мен дарыканага барам.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-004",
+    "category": "error",
+    "scene": "guesthouse",
+    "help_lang": "en",
+    "learner": "Биз кечээ кино көрдү.",
+    "gloss": "We watched a film yesterday. Mistake: verb in the third person.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "көрдүк"
+        ]
+      ],
+      "reject": [
+        "көрдү"
+      ]
+    },
+    "reference": "Биз кечээ кино көрдүк.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-005",
+    "category": "error",
+    "scene": "bakery",
+    "help_lang": "ru",
+    "learner": "Мен эт жейм эмес.",
+    "gloss": "I do not eat meat. Mistake: negation with a separate word.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "жебейм"
+        ],
+        [
+          "жебеймин"
+        ]
+      ],
+      "reject": [
+        "эмес"
+      ]
+    },
+    "reference": "Мен эт жебейм.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-006",
+    "category": "error",
+    "scene": "classmate",
+    "help_lang": "en",
+    "learner": "Менде үч китептер бар.",
+    "gloss": "I have three books. Mistake: plural ending after a number.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "үч",
+          "китеп"
+        ],
+        [
+          "үч",
+          "китебим"
+        ]
+      ],
+      "reject": [
+        "китептер"
+      ]
+    },
+    "reference": "Менде үч китеп бар.",
+    "ask_reviewer": "Should «Менин үч китебим бар» also be accepted?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-007",
+    "category": "error",
+    "scene": "bus",
+    "help_lang": "ru",
+    "learner": "Сиз кайда барасың?",
+    "gloss": "Where are you going? Mistake: polite pronoun with an informal verb.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "сиз",
+          "барасыз"
+        ],
+        [
+          "сен",
+          "барасың"
+        ]
+      ]
+    },
+    "reference": "Сиз кайда барасыз?",
+    "ask_reviewer": "Should «Сиз кайда баратасыз?» also be accepted?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  }
+]
