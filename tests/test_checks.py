@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from kyeval.checks import grade, parse, sentence_count, words
+from kyeval.checks import grade, kyrgyz_problem, parse, sentence_count, words
 from kyeval.prompt import system_prompt
 
 
@@ -51,6 +51,36 @@ class Length(unittest.TestCase):
         self.assertIn("length", failed(make_case(), answer(reply="нан " * 16)))
         self.assertIn("length", failed(make_case(), answer(reply="Ооба. Жок. Нан.")))
         self.assertIn("length", failed(make_case(help="any"), answer(help="это " * 41)))
+
+
+class Kyrgyz(unittest.TestCase):
+    def test_clean_lines(self):
+        for text in (
+            "Менде да он сом бар.",  # да and он are Kyrgyz here
+            "Чай же кофе?",  # же is "or"
+            "А сиз кайда барасыз?",
+            "Ысык-Көл абдан сулуу.",
+            "Апрелде фильм көрөбүз.",  # loanwords with ь
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(kyrgyz_problem(text))
+
+    def test_other_languages(self):
+        for text in (
+            "Хорошо, рахмат!",  # one Russian word is enough
+            "Я студент, а сен?",  # two short words
+            "Мен учитель болом.",  # ь outside of the loanword list
+            "Мен қазақша сөйлеймін.",  # Kazakh letters
+            "Бул very жакшы.",
+            "Good!",
+            "123",
+        ):
+            with self.subTest(text=text):
+                self.assertIsNotNone(kyrgyz_problem(text))
+
+    def test_corrected_sentence_is_checked_too(self):
+        fix = {"corrected": "Мен хочу нан.", "explanation": "Так правильно."}
+        self.assertIn("kyrgyz", failed(make_case("required", accept=[["нан"]]), answer(correction=fix)))
 
 
 class Words(unittest.TestCase):
