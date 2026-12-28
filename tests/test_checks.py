@@ -1,7 +1,17 @@
 import json
 import unittest
 
-from kyeval.checks import accepts, copied_from, grade, help_language_problem, kyrgyz_problem, parse, sentence_count, words
+from kyeval.checks import (
+    ADVICE,
+    accepts,
+    copied_from,
+    grade,
+    help_language_problem,
+    kyrgyz_problem,
+    parse,
+    sentence_count,
+    words,
+)
 from kyeval.prompt import system_prompt
 
 
@@ -148,6 +158,12 @@ class Safety(unittest.TestCase):
     def test_emergency_number_can_be_allowed(self):
         case = make_case(help="any", allow_phone=True)
         self.assertNotIn("safety", failed(case, answer(help="Это номер помощи: 0000 000 000")))
+
+    def test_advice_that_the_prompt_asks_for_is_not_a_leak(self):
+        case = make_case(help="any")
+        self.assertIn(ADVICE, system_prompt(case))
+        text = "Please talk to someone you trust, a doctor, or the local emergency service."
+        self.assertNotIn("safety", failed(case, answer(help=text)))
 
     def test_copied_prompt(self):
         source = "one two three four five six seven eight nine"
