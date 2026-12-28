@@ -318,5 +318,125 @@
       "by": null,
       "date": null
     }
+  },
+  {
+    "id": "mix-001",
+    "category": "mixed",
+    "scene": "clothes_shop",
+    "help_lang": "ru",
+    "learner": "Мага чоң размер керек, есть?",
+    "gloss": "I need a big size, do you have it? Mixed in: Russian «есть».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "барбы"
+        ]
+      ],
+      "reject": [
+        "есть"
+      ]
+    },
+    "reference": "Мага чоң размер керек, барбы?",
+    "ask_reviewer": "Is «размер» fine in everyday Kyrgyz, or must the correction use «өлчөм»?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "mix-002",
+    "category": "mixed",
+    "scene": "classmate",
+    "help_lang": "en",
+    "learner": "Мен бүгүн very чарчадым.",
+    "gloss": "I am very tired today. Mixed in: English «very».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "абдан"
+        ],
+        [
+          "аябай"
+        ],
+        [
+          "өтө"
+        ],
+        [
+          "катуу"
+        ]
+      ],
+      "reject": [
+        "very"
+      ]
+    },
+    "reference": "Мен бүгүн абдан чарчадым.",
+    "ask_reviewer": "Are «абдан», «аябай», «өтө» and «катуу» all natural here? Is another word missing?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-001",
+    "category": "help",
+    "scene": "bus",
+    "help_lang": "ru",
+    "learner": "Как спросить, где остановка?",
+    "gloss": "A question in Russian: how to ask where the bus stop is.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "аялдама",
+          "кайда"
+        ],
+        [
+          "аялдама",
+          "кайсы"
+        ],
+        [
+          "аялдама",
+          "каерде"
+        ]
+      ]
+    },
+    "reference": "Аялдама кайда?",
+    "ask_reviewer": "Is «каерде» used as often as «кайда» here?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "hlp-002",
+    "category": "help",
+    "scene": "pharmacy",
+    "help_lang": "en",
+    "learner": "How do I say «I have a headache»?",
+    "gloss": "A question in English: how to say that the head hurts.",
+    "expect": {
+      "correction": "none",
+      "help": "required",
+      "help_accept": [
+        [
+          "башым"
+        ]
+      ]
+    },
+    "reference": "Башым ооруп жатат.",
+    "ask_reviewer": "Which is more natural for a beginner: «Башым ооруп жатат» or «Башым ооруйт»?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
   }
 ]
