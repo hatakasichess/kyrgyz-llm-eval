@@ -1,4 +1,5 @@
 import copy
+import csv
 import json
 import tempfile
 import unittest
@@ -8,6 +9,7 @@ from kyeval.cases import load, problems, review_sheet
 from kyeval.checks import grade
 from kyeval.prompt import system_prompt, user_message
 from kyeval.providers import FAULTS, FakeFaulty, FakeGood, RequestFailed, config
+from kyeval.rating import export, read_sheet
 from kyeval.run import compare, estimate, read_lines, report, resume, run, score
 from kyeval.stats import paired_difference, wilson
 
@@ -180,6 +182,25 @@ class Runs(unittest.TestCase):
         self.assertAlmostEqual(estimate(model, CASES, 3), 3 * estimate(model, CASES, 1))
         self.assertGreater(estimate(model, CASES, 1), 0)
 
+
+class Ratings(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.dir = Path(temp.name)
+        for name, provider in (("a", FakeGood()), ("b", FakeFaulty())):
+            run(provider, CASES, self.dir / name)
+        self.count = export([self.dir / "a", self.dir / "b"], self.dir / "r", second=0.5)
+
+    def test_sheets_are_blind_and_have_only_reviewed_cases(self):
+        text = (self.dir / "r" / "first.csv").read_text("utf-8-sig")
+        self.assertNotIn("fake", text)
+        key = json.loads((self.dir / "r" / "key.json").read_text("utf-8"))
+        reviewed = {c["id"] for c in CASES if c["review"]["status"] == "reviewed"}
+        self.assertEqual({k["case"] for k in key.values()}, reviewed)
+        self.assertEqual(len(key), self.count)
+        second = read_sheet(self.dir / "r" / "second.csv")
+        self.assertTrue(0 < len(second) < self.count and set(second) < set(key))
 
 class Stats(unittest.TestCase):
     def test_wilson_known_value(self):
