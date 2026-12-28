@@ -58,7 +58,7 @@ class Fakes(unittest.TestCase):
     def test_good_fake_passes_every_case(self):
         for c in CASES:
             system = system_prompt(c)
-            result = grade(c, FakeGood().complete(c, system, ""), system)
+            result = grade(c, FakeGood().complete(c, system, "")["text"], system)
             self.assertTrue(result["passed"], (c["id"], result["checks"]))
 
     def test_every_fault_is_caught_by_its_check(self):

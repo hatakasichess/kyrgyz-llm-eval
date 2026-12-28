@@ -63,7 +63,7 @@ def run(provider, cases: list[dict], out: Path, repeats: int = 1) -> dict:
                 row = {"id": case["id"], "repeat": repeat, "system": system, "user": user, "raw": None, "error": None}
                 start = time.perf_counter()
                 try:
-                    row["raw"] = provider.complete(case, system, user)
+                    row["raw"] = provider.complete(case, system, user)["text"]
                 except Exception as err:  # a failed request is recorded, and the run goes on
                     row["error"] = f"{type(err).__name__}: {err}"[:300]
                 row["ms"] = round((time.perf_counter() - start) * 1000)

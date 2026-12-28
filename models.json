@@ -1,0 +1,35 @@
+{
+  "prices_checked": "2026-12-29",
+  "effort": "low",
+  "max_output_tokens": 4000,
+  "models": [
+    {
+      "id": "claude-haiku-5-5",
+      "vendor": "anthropic",
+      "input_usd": 0.10,
+      "output_usd": 0.50,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "gpt-6-luna",
+      "vendor": "openai",
+      "input_usd": 0.10,
+      "output_usd": 0.50,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "vendor": "google",
+      "input_usd": 0.30,
+      "output_usd": 2.50,
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "vendor": "google",
+      "input_usd": 1.50,
+      "output_usd": 7.50,
+      "source": "https://aistudio.google.com/docs/pricing (price from 2027-01-01; half of it before)"
+    }
+  ]
+}

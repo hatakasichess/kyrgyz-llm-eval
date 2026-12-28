@@ -6,7 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .cases import load, problems, review_sheet, unreviewed
-from .providers import PROVIDERS
+from .providers import FAKES
 from .run import compare, run, score
 
 
@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("validate", help="check the case files")
     sub.add_parser("review", help="print the lines a Kyrgyz speaker has to check")
     p = sub.add_parser("run", help="ask a provider and score the answers")
-    p.add_argument("--provider", choices=PROVIDERS, default="fake-good")
+    p.add_argument("--provider", choices=FAKES, default="fake-good")
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--only", help="comma-separated case ids")
     p.add_argument("--out", type=Path, help="new folder for the run")
@@ -76,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
                 print("Unknown case id in --only")
                 return 1
         out = args.out or Path("runs") / f"{args.provider}-{datetime.now():%Y%m%d-%H%M%S}"
-        show(run(PROVIDERS[args.provider](), cases, out, args.repeats))
+        show(run(FAKES[args.provider](), cases, out, args.repeats))
         print(f"Saved in {out}")
     return 0
 
