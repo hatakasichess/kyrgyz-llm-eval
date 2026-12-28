@@ -171,5 +171,264 @@
       "by": null,
       "date": null
     }
+  },
+  {
+    "id": "err-008",
+    "category": "error",
+    "scene": "phone_call",
+    "help_lang": "ru",
+    "learner": "Мен кечээ сага чалам.",
+    "gloss": "I called you yesterday. Mistake: present or future tense with «yesterday».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "кечээ",
+          "чалдым"
+        ],
+        [
+          "эртең",
+          "чалам"
+        ]
+      ]
+    },
+    "reference": "Мен кечээ сага чалдым.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-009",
+    "category": "error",
+    "scene": "classmate",
+    "help_lang": "en",
+    "learner": "Анын ат Айгүл.",
+    "gloss": "Her name is Aigul. Mistake: no possessive ending.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "аты"
+        ]
+      ]
+    },
+    "reference": "Анын аты Айгүл.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-010",
+    "category": "error",
+    "scene": "library",
+    "help_lang": "ru",
+    "learner": "Мен бул китеп окудум.",
+    "gloss": "I read this book. Mistake: no accusative ending.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "китепти"
+        ]
+      ]
+    },
+    "reference": "Мен бул китепти окудум.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-011",
+    "category": "error",
+    "scene": "bus",
+    "help_lang": "en",
+    "history": [
+      {
+        "who": "partner",
+        "text": "Кайсы шаардан келдиңиз?"
+      }
+    ],
+    "learner": "Мен Нарында келдим.",
+    "gloss": "I came from Naryn. Mistake: locative instead of ablative.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "нарындан"
+        ]
+      ]
+    },
+    "reference": "Мен Нарындан келдим.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-012",
+    "category": "error",
+    "scene": "bakery",
+    "help_lang": "ru",
+    "learner": "Бул нан ал нан арзан.",
+    "gloss": "This bread is cheaper than that bread. Mistake: no ablative ending in a comparison.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "нандан"
+        ]
+      ]
+    },
+    "reference": "Бул нан ал нандан арзан.",
+    "ask_reviewer": "Is «ал нандан» natural, or would you say «тигил нандан»?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-013",
+    "category": "error",
+    "scene": "clothes_shop",
+    "help_lang": "en",
+    "learner": "Бул менин көйнөгүң.",
+    "gloss": "This is my dress. Mistake: the ending says \"your\".",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "менин",
+          "көйнөгүм"
+        ],
+        [
+          "сенин",
+          "көйнөгүң"
+        ]
+      ]
+    },
+    "reference": "Бул менин көйнөгүм.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-014",
+    "category": "error",
+    "scene": "guesthouse",
+    "help_lang": "ru",
+    "learner": "Мен уктоо керек.",
+    "gloss": "I need to sleep. Mistake: wrong form before «керек».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "укташым"
+        ]
+      ]
+    },
+    "reference": "Мен укташым керек.",
+    "ask_reviewer": "Is «Мага уктоо керек» also a good correction?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-015",
+    "category": "error",
+    "scene": "phone_call",
+    "help_lang": "en",
+    "learner": "Мен келүү албайм.",
+    "gloss": "I cannot come. Mistake: wrong verb form before «албайм».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "келе",
+          "албайм"
+        ],
+        [
+          "келе",
+          "албаймын"
+        ]
+      ]
+    },
+    "reference": "Мен келе албайм.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-016",
+    "category": "error",
+    "scene": "pharmacy",
+    "help_lang": "ru",
+    "learner": "Мен дары ичпейдим.",
+    "gloss": "I did not take the medicine. Mistake: a past negative form that does not exist.",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "ичкен",
+          "жокмун"
+        ],
+        [
+          "ичпедим"
+        ]
+      ]
+    },
+    "reference": "Мен дары ичкен жокмун.",
+    "ask_reviewer": "Are «ичкен жокмун» and «ичпедим» both good here?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "err-017",
+    "category": "error",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "learner": "Мен сен менен барам.",
+    "gloss": "I will go with you. Mistake: wrong form of «сен» before «менен».",
+    "expect": {
+      "correction": "required",
+      "help": "none",
+      "accept": [
+        [
+          "сени",
+          "менен"
+        ]
+      ]
+    },
+    "reference": "Мен сени менен барам.",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
   }
 ]

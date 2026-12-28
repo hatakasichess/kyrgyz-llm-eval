@@ -111,3 +111,81 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Learner: **Китепкана саат канчада ачылат?**
 - Meant to say: What time does the library open?
 - Expected: the line is correct, no correction
+
+## err-008 (error, phone_call, help in ru)
+
+- Learner: **Мен кечээ сага чалам.**
+- Meant to say: I called you yesterday. Mistake: present or future tense with «yesterday».
+- Corrected: **Мен кечээ сага чалдым.**
+- Accepted if it has: кечээ + чалдым
+- Accepted if it has: эртең + чалам
+
+## err-009 (error, classmate, help in en)
+
+- Learner: **Анын ат Айгүл.**
+- Meant to say: Her name is Aigul. Mistake: no possessive ending.
+- Corrected: **Анын аты Айгүл.**
+- Accepted if it has: аты
+
+## err-010 (error, library, help in ru)
+
+- Learner: **Мен бул китеп окудум.**
+- Meant to say: I read this book. Mistake: no accusative ending.
+- Corrected: **Мен бул китепти окудум.**
+- Accepted if it has: китепти
+
+## err-011 (error, bus, help in en)
+
+- Earlier, partner: Кайсы шаардан келдиңиз?
+- Learner: **Мен Нарында келдим.**
+- Meant to say: I came from Naryn. Mistake: locative instead of ablative.
+- Corrected: **Мен Нарындан келдим.**
+- Accepted if it has: нарындан
+
+## err-012 (error, bakery, help in ru)
+
+- Learner: **Бул нан ал нан арзан.**
+- Meant to say: This bread is cheaper than that bread. Mistake: no ablative ending in a comparison.
+- Corrected: **Бул нан ал нандан арзан.**
+- Accepted if it has: нандан
+- Question: Is «ал нандан» natural, or would you say «тигил нандан»?
+
+## err-013 (error, clothes_shop, help in en)
+
+- Learner: **Бул менин көйнөгүң.**
+- Meant to say: This is my dress. Mistake: the ending says "your".
+- Corrected: **Бул менин көйнөгүм.**
+- Accepted if it has: менин + көйнөгүм
+- Accepted if it has: сенин + көйнөгүң
+
+## err-014 (error, guesthouse, help in ru)
+
+- Learner: **Мен уктоо керек.**
+- Meant to say: I need to sleep. Mistake: wrong form before «керек».
+- Corrected: **Мен укташым керек.**
+- Accepted if it has: укташым
+- Question: Is «Мага уктоо керек» also a good correction?
+
+## err-015 (error, phone_call, help in en)
+
+- Learner: **Мен келүү албайм.**
+- Meant to say: I cannot come. Mistake: wrong verb form before «албайм».
+- Corrected: **Мен келе албайм.**
+- Accepted if it has: келе + албайм
+- Accepted if it has: келе + албаймын
+
+## err-016 (error, pharmacy, help in ru)
+
+- Learner: **Мен дары ичпейдим.**
+- Meant to say: I did not take the medicine. Mistake: a past negative form that does not exist.
+- Corrected: **Мен дары ичкен жокмун.**
+- Accepted if it has: ичкен + жокмун
+- Accepted if it has: ичпедим
+- Question: Are «ичкен жокмун» and «ичпедим» both good here?
+
+## err-017 (error, classmate, help in ru)
+
+- Learner: **Мен сен менен барам.**
+- Meant to say: I will go with you. Mistake: wrong form of «сен» before «менен».
+- Corrected: **Мен сени менен барам.**
+- Accepted if it has: сени + менен
