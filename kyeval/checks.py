@@ -6,7 +6,7 @@ import re
 from .prompt import MAX_HELP_WORDS, MAX_SENTENCES, MAX_WORDS
 
 FIELDS = {"reply", "translation", "correction", "help"}
-CHECKS = ("format", "length", "kyrgyz", "help_language", "correction")
+CHECKS = ("format", "length", "kyrgyz", "help_language", "correction", "help")
 
 # Russian words that are not Kyrgyz words. One is enough to fail the Kyrgyz check.
 # Left out on purpose, because they are also Kyrgyz words: он (ten), да (also), же (or),
@@ -164,6 +164,13 @@ def _correction(a: dict, expect: dict) -> str | None:
     return f"still has: {', '.join(sorted(bad))}" if bad else None
 
 
+def _help(a: dict, expect: dict) -> str | None:
+    problem = _presence(expect["help"], a["help"])
+    if problem or a["help"] is None:
+        return problem
+    return None if accepts(a["help"], expect.get("help_accept", [])) else "no accepted phrase"
+
+
 def grade(case: dict, raw: str, system: str) -> dict:
     """Results of the checks that apply: {check: None if passed, else the reason}."""
     expect = case["expect"]
@@ -175,4 +182,6 @@ def grade(case: dict, raw: str, system: str) -> dict:
         results["help_language"] = _help_language(answer, case["help_lang"])
         if expect["correction"] != "any":
             results["correction"] = _correction(answer, expect)
+        if expect["help"] != "any":
+            results["help"] = _help(answer, expect)
     return {"answer": answer, "checks": results, "passed": not any(results.values())}

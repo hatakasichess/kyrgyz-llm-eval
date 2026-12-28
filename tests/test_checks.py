@@ -120,6 +120,15 @@ class Correction(unittest.TestCase):
         self.assertIn("correction", failed(case, answer(correction=self.fix)))
 
 
+class HelpAnswer(unittest.TestCase):
+    def test_presence_and_phrase(self):
+        case = make_case(help="required", help_accept=[["аялдама"]])
+        self.assertIn("help", failed(case, answer()))
+        self.assertIn("help", failed(case, answer(help="Это просто.")))
+        self.assertNotIn("help", failed(case, answer(help="Можно сказать: «Аялдама кайда?»")))
+        self.assertIn("help", failed(make_case(), answer(help="Это просто.")))
+
+
 class Words(unittest.TestCase):
     def test_words(self):
         self.assertEqual(words("Ысык-Көл, 5 сом!"), ["ысык-көл", "5", "сом"])
