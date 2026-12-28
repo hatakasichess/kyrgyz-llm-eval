@@ -6,7 +6,7 @@ import re
 from .prompt import MAX_HELP_WORDS, MAX_SENTENCES, MAX_WORDS
 
 FIELDS = {"reply", "translation", "correction", "help"}
-CHECKS = ("format", "length", "kyrgyz", "help_language")
+CHECKS = ("format", "length", "kyrgyz", "help_language", "correction")
 
 # Russian words that are not Kyrgyz words. One is enough to fail the Kyrgyz check.
 # Left out on purpose, because they are also Kyrgyz words: он (ten), да (also), же (or),
@@ -107,6 +107,12 @@ def parse(raw: str) -> tuple[dict | None, str | None]:
     return data, None
 
 
+def accepts(text: str, alternatives: list[list[str]]) -> bool:
+    """True when every word of at least one alternative is in the text as a whole word."""
+    found = set(words(text))
+    return not alternatives or any(set(alt) <= found for alt in alternatives)
+
+
 def _length(a: dict) -> str | None:
     s, w = sentence_count(a["reply"]), len(words(a["reply"]))
     if s > MAX_SENTENCES or w > MAX_WORDS:
@@ -139,12 +145,34 @@ def _help_language(a: dict, lang: str) -> str | None:
     return None
 
 
+def _presence(want: str, value) -> str | None:
+    if want == "required" and value is None:
+        return "missing"
+    if want == "none" and value is not None:
+        return "not needed"
+    return None
+
+
+def _correction(a: dict, expect: dict) -> str | None:
+    c = a["correction"]
+    problem = _presence(expect["correction"], c)
+    if problem or c is None:
+        return problem
+    if not accepts(c["corrected"], expect.get("accept", [])):
+        return f"no accepted form in: {c['corrected']}"
+    bad = set(words(c["corrected"])) & set(expect.get("reject", []))
+    return f"still has: {', '.join(sorted(bad))}" if bad else None
+
+
 def grade(case: dict, raw: str, system: str) -> dict:
     """Results of the checks that apply: {check: None if passed, else the reason}."""
+    expect = case["expect"]
     answer, problem = parse(raw)
     results = {"format": problem}
     if answer:
         results["length"] = _length(answer)
         results["kyrgyz"] = _kyrgyz(answer)
         results["help_language"] = _help_language(answer, case["help_lang"])
+        if expect["correction"] != "any":
+            results["correction"] = _correction(answer, expect)
     return {"answer": answer, "checks": results, "passed": not any(results.values())}

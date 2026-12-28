@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from kyeval.checks import grade, help_language_problem, kyrgyz_problem, parse, sentence_count, words
+from kyeval.checks import accepts, grade, help_language_problem, kyrgyz_problem, parse, sentence_count, words
 from kyeval.prompt import system_prompt
 
 
@@ -96,6 +96,28 @@ class HelpLanguage(unittest.TestCase):
         self.assertIsNone(help_language_problem("После «мен» нужно «жебейм».", "ru", True))
         self.assertIsNone(help_language_problem("Use «жебейм» after «мен».", "en", True))
         self.assertIsNotNone(help_language_problem("Мен эт жебейм", "ru", True))
+
+
+class Correction(unittest.TestCase):
+    fix = {"corrected": "Мен нан алам.", "explanation": "Так правильно."}
+
+    def test_presence(self):
+        self.assertIn("correction", failed(make_case("required", accept=[["алам"]]), answer()))
+        self.assertIn("correction", failed(make_case("none"), answer(correction=self.fix)))
+        self.assertNotIn("correction", grade(make_case("any"), answer(), "")["checks"])
+
+    def test_whole_words_only(self):
+        self.assertTrue(accepts("Мен нан алам.", [["алам"]]))
+        self.assertFalse(accepts("Салам!", [["алам"]]))
+
+    def test_any_alternative_with_all_its_words(self):
+        options = [["сиз", "барасыз"], ["сен", "барасың"]]
+        self.assertTrue(accepts("Сен кайда барасың?", options))
+        self.assertFalse(accepts("Сиз кайда барасың?", options))
+
+    def test_rejected_form(self):
+        case = make_case("required", accept=[["нан"]], reject=["алам"])
+        self.assertIn("correction", failed(case, answer(correction=self.fix)))
 
 
 class Words(unittest.TestCase):
