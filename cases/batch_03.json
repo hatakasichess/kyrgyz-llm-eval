@@ -1,0 +1,356 @@
+[
+  {
+    "id": "con-016",
+    "category": "conversation",
+    "scene": "park",
+    "help_lang": "ru",
+    "learner": "Сенин итиң чоңбу?",
+    "gloss": "Is your dog big?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-017",
+    "category": "conversation",
+    "scene": "park",
+    "help_lang": "en",
+    "learner": "Бул иттин аты ким?",
+    "gloss": "What is this dog's name?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "ask_reviewer": "For an animal's name, is «ким» right, or «эмне»?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-018",
+    "category": "conversation",
+    "scene": "kitchen",
+    "help_lang": "ru",
+    "learner": "Мага туз керек.",
+    "gloss": "I need salt.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-019",
+    "category": "conversation",
+    "scene": "kitchen",
+    "help_lang": "en",
+    "learner": "Суу кайнап жатат.",
+    "gloss": "The water is boiling.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-020",
+    "category": "conversation",
+    "scene": "library",
+    "help_lang": "ru",
+    "history": [
+      {
+        "who": "partner",
+        "text": "Сизге кандай китеп керек?"
+      }
+    ],
+    "learner": "Мага жомок китеп керек.",
+    "gloss": "I need a book of fairy tales.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-021",
+    "category": "conversation",
+    "scene": "bus",
+    "help_lang": "ru",
+    "learner": "Бул автобус базарга барабы?",
+    "gloss": "Does this bus go to the market?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-022",
+    "category": "conversation",
+    "scene": "bus",
+    "help_lang": "en",
+    "learner": "Мен кийинки аялдамада түшөм.",
+    "gloss": "I get off at the next stop.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-023",
+    "category": "conversation",
+    "scene": "pharmacy",
+    "help_lang": "ru",
+    "learner": "Бул дарыны кантип ичем?",
+    "gloss": "How do I take this medicine?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-024",
+    "category": "conversation",
+    "scene": "pharmacy",
+    "help_lang": "en",
+    "learner": "Менде жөтөл бар.",
+    "gloss": "I have a cough.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-025",
+    "category": "conversation",
+    "scene": "clothes_shop",
+    "help_lang": "ru",
+    "learner": "Бул бут кийим мага кичине.",
+    "gloss": "These shoes are too small for me.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "ask_reviewer": "Is «кичине» natural here?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-026",
+    "category": "conversation",
+    "scene": "clothes_shop",
+    "help_lang": "en",
+    "learner": "Арзаныраагы барбы?",
+    "gloss": "Is there a cheaper one?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-027",
+    "category": "conversation",
+    "scene": "bakery",
+    "help_lang": "ru",
+    "learner": "Сиздерде бал барбы?",
+    "gloss": "Do you have honey?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-028",
+    "category": "conversation",
+    "scene": "bakery",
+    "help_lang": "en",
+    "learner": "Баары канча сом болду?",
+    "gloss": "How much is it all together?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-029",
+    "category": "conversation",
+    "scene": "guesthouse",
+    "help_lang": "ru",
+    "learner": "Көл бул жерден алыспы?",
+    "gloss": "Is the lake far from here?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-030",
+    "category": "conversation",
+    "scene": "guesthouse",
+    "help_lang": "en",
+    "learner": "Биз эки күн калабыз.",
+    "gloss": "We are staying for two days.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-031",
+    "category": "conversation",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "learner": "Бүгүн сабак кызыктуу болду.",
+    "gloss": "The lesson was interesting today.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-032",
+    "category": "conversation",
+    "scene": "classmate",
+    "help_lang": "en",
+    "history": [
+      {
+        "who": "partner",
+        "text": "Эртең бошсуңбу?"
+      }
+    ],
+    "learner": "Жок, эртең иштейм.",
+    "gloss": "No, I work tomorrow.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-033",
+    "category": "conversation",
+    "scene": "phone_call",
+    "help_lang": "ru",
+    "learner": "Мен беш мүнөттөн кийин келем.",
+    "gloss": "I will come in five minutes.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-034",
+    "category": "conversation",
+    "scene": "phone_call",
+    "help_lang": "en",
+    "learner": "Сени жакшы укпай жатам.",
+    "gloss": "I cannot hear you well.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-035",
+    "category": "conversation",
+    "scene": "park",
+    "help_lang": "ru",
+    "learner": "Бүгүн күн ысык.",
+    "gloss": "It is hot today.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  }
+]
