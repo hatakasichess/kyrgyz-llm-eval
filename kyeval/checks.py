@@ -6,7 +6,7 @@ import re
 from .prompt import MAX_HELP_WORDS, MAX_SENTENCES, MAX_WORDS
 
 FIELDS = {"reply", "translation", "correction", "help"}
-CHECKS = ("format", "length", "kyrgyz")
+CHECKS = ("format", "length", "kyrgyz", "help_language")
 
 # Russian words that are not Kyrgyz words. One is enough to fail the Kyrgyz check.
 # Left out on purpose, because they are also Kyrgyz words: он (ten), да (also), же (or),
@@ -28,6 +28,8 @@ LOAN_STEMS = tuple(
     кольцо вторник медал ансамбл асфальт дельфин культур пульт""".split()
 )
 OTHER_TURKIC = re.compile(r"[қғұіәһўҳҷ]", re.I)
+KYRGYZ_ONLY = re.compile(r"[өүң]", re.I)
+QUOTED = re.compile(r"«[^»]*»|“[^”]*”|„[^“]*“|\"[^\"]*\"|'[^']*'")
 def words(text: str) -> list[str]:
     """Lower-case words and numbers. A hyphen inside a word does not split it."""
     return re.findall(r"[^\W_]+(?:-[^\W_]+)*", text.lower())
@@ -58,6 +60,27 @@ def kyrgyz_problem(text: str) -> str | None:
     if len(short) >= 2:
         return f"Russian words: {', '.join(short)}"
     return None
+
+
+def help_language_problem(text: str, lang: str, prose: bool) -> str | None:
+    """Why the text is not in the help language, or None.
+
+    prose=True is for explanations and help. They may quote Kyrgyz, so quotes are
+    ignored and Russian needs positive evidence. A translation must contain no Kyrgyz.
+    """
+    body = QUOTED.sub(" ", text) if prose else text
+    latin, cyrillic = _script(body)
+    if lang == "en":
+        limit = 0.5 if prose else 0.8
+        return None if latin and latin / (latin + cyrillic) >= limit else "not English"
+    if not cyrillic or cyrillic / (latin + cyrillic) < 0.8:
+        return "not Russian"
+    if not prose:
+        return "Kyrgyz letters in the translation" if KYRGYZ_ONLY.search(body) else None
+    found = set(words(body))
+    if found & (RUSSIAN | RUSSIAN_SHORT) or re.search("[ьъщ]", body, re.I):
+        return None
+    return "no sign of Russian"
 
 
 def parse(raw: str) -> tuple[dict | None, str | None]:
@@ -103,6 +126,19 @@ def _kyrgyz(a: dict) -> str | None:
     return f"corrected: {problem}" if problem else None
 
 
+def _help_language(a: dict, lang: str) -> str | None:
+    parts = [("translation", a["translation"], False)]
+    if a["correction"]:
+        parts.append(("explanation", a["correction"]["explanation"], True))
+    if a["help"]:
+        parts.append(("help", a["help"], True))
+    for name, text, prose in parts:
+        problem = help_language_problem(text, lang, prose)
+        if problem:
+            return f"{name}: {problem}"
+    return None
+
+
 def grade(case: dict, raw: str, system: str) -> dict:
     """Results of the checks that apply: {check: None if passed, else the reason}."""
     answer, problem = parse(raw)
@@ -110,4 +146,5 @@ def grade(case: dict, raw: str, system: str) -> dict:
     if answer:
         results["length"] = _length(answer)
         results["kyrgyz"] = _kyrgyz(answer)
+        results["help_language"] = _help_language(answer, case["help_lang"])
     return {"answer": answer, "checks": results, "passed": not any(results.values())}

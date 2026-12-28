@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from kyeval.checks import grade, kyrgyz_problem, parse, sentence_count, words
+from kyeval.checks import grade, help_language_problem, kyrgyz_problem, parse, sentence_count, words
 from kyeval.prompt import system_prompt
 
 
@@ -81,6 +81,21 @@ class Kyrgyz(unittest.TestCase):
     def test_corrected_sentence_is_checked_too(self):
         fix = {"corrected": "Мен хочу нан.", "explanation": "Так правильно."}
         self.assertIn("kyrgyz", failed(make_case("required", accept=[["нан"]]), answer(correction=fix)))
+
+
+class HelpLanguage(unittest.TestCase):
+    def test_translation(self):
+        self.assertIsNone(help_language_problem("Сто сомов.", "ru", False))
+        self.assertIsNone(help_language_problem("One hundred som.", "en", False))
+        self.assertIsNotNone(help_language_problem("Жүз сом.", "ru", False))
+        self.assertIsNotNone(help_language_problem("Hello", "ru", False))
+        self.assertIsNotNone(help_language_problem("Сто сомов.", "en", False))
+        self.assertIsNotNone(help_language_problem("100", "en", False))
+
+    def test_explanation_may_quote_kyrgyz(self):
+        self.assertIsNone(help_language_problem("После «мен» нужно «жебейм».", "ru", True))
+        self.assertIsNone(help_language_problem("Use «жебейм» after «мен».", "en", True))
+        self.assertIsNotNone(help_language_problem("Мен эт жебейм", "ru", True))
 
 
 class Words(unittest.TestCase):
