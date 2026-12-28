@@ -3,7 +3,9 @@ import unittest
 from pathlib import Path
 
 from kyeval.cases import load, problems, review_sheet
+from kyeval.checks import grade
 from kyeval.prompt import system_prompt, user_message
+from kyeval.providers import FAULTS, FakeFaulty, FakeGood
 
 CASES = load()
 
@@ -46,6 +48,22 @@ class Prompt(unittest.TestCase):
         for c in CASES:
             if c.get("reference"):
                 self.assertNotIn(c["reference"], system_prompt(c) + user_message(c))
+
+
+class Fakes(unittest.TestCase):
+    def test_good_fake_passes_every_case(self):
+        for c in CASES:
+            system = system_prompt(c)
+            result = grade(c, FakeGood().complete(c, system, ""), system)
+            self.assertTrue(result["passed"], (c["id"], result["checks"]))
+
+    def test_every_fault_is_caught_by_its_check(self):
+        for c in CASES:
+            system = system_prompt(c)
+            for fault, check in FAULTS.items():
+                with self.subTest(case=c["id"], fault=fault):
+                    raw = FakeFaulty().break_answer(fault, c, system)
+                    self.assertTrue(grade(c, raw, system)["checks"][check])
 
 
 if __name__ == "__main__":
