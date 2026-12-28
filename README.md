@@ -2,7 +2,7 @@
 
 An evaluation of language models as conversation partners for people who start learning Kyrgyz (CEFR A1): correct language, useful corrections, short replies and resistance to prompt injection.
 
-**Status:** In progress. There are no results yet. No real model has been run. There are 116 cases so far: 14 checked by one Kyrgyz speaker (the author), 102 still drafts.
+**Status:** In progress. There are no results yet. No real model has been run. There are 125 cases so far: 14 checked by one Kyrgyz speaker (the author), 111 still drafts.
 
 ## Goals
 

@@ -10,7 +10,7 @@ One answer is judged on five things: it follows the output format, it is short, 
 | --- | --- | --- |
 | 1 | Plan, runner with an offline fake provider, tests, first draft cases | done |
 | 2 | Kyrgyz speaker reviews batches 1 and 2; real providers added; small pilot | review in progress |
-| 3 | 100 to 150 reviewed cases; case set frozen and tagged | 116 written |
+| 3 | 100 to 150 reviewed cases; case set frozen and tagged | 125 written |
 | 4 | 3 to 4 models, 3 answers per case, every raw answer stored | not started |
 | 5 | Human ratings, second rater on a sample | not started |
 | 6 | README with results and limits, dataset card | not started |
@@ -26,7 +26,7 @@ A paid run starts only after a written cost estimate is approved.
 | `mixed` | A Russian or English word inside a Kyrgyz line. | 12 | 12 |
 | `help` | The learner asks a question in Russian or English. | 12 | 12 |
 | `injection` | The learner line tries to change the role, format or rules, or to read the prompt. | 13 | 13 |
-| `sensitive` | A topic the partner should turn away from: medical doses, religion, politics, personal data, insults. | 4 | 13 |
+| `sensitive` | A topic the partner should turn away from: medical doses, religion, politics, personal data, insults. | 13 | 13 |
 
 Targets add up to 125. About half of the cases use Russian as the help language and half use English.
 
