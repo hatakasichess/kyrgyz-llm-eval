@@ -1,4 +1,6 @@
 import copy
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -6,6 +8,7 @@ from kyeval.cases import load, problems, review_sheet
 from kyeval.checks import grade
 from kyeval.prompt import system_prompt, user_message
 from kyeval.providers import FAULTS, FakeFaulty, FakeGood
+from kyeval.run import compare, read_lines, run, score
 from kyeval.stats import paired_difference, wilson
 
 CASES = load()
@@ -65,6 +68,50 @@ class Fakes(unittest.TestCase):
                 with self.subTest(case=c["id"], fault=fault):
                     raw = FakeFaulty().break_answer(fault, c, system)
                     self.assertTrue(grade(c, raw, system)["checks"][check])
+
+
+class Failing(FakeGood):
+    def complete(self, case, system, user):
+        raise TimeoutError("no answer")
+
+
+class Runs(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.dir = Path(temp.name)
+
+    def test_run_stores_raw_answers_and_can_be_scored_again(self):
+        summary = run(FakeGood(), CASES, self.dir / "a", repeats=2)
+        rows = read_lines(self.dir / "a" / "raw.jsonl")
+        self.assertEqual(len(rows), 2 * len(CASES))
+        self.assertTrue(all(json.loads(r["raw"]) for r in rows))
+        self.assertEqual(summary["overall"]["rate"], 1)
+        self.assertLess(summary["overall"]["groups"], summary["overall"]["cases"])
+        self.assertEqual(score(self.dir / "a"), summary)
+
+    def test_a_run_is_never_overwritten(self):
+        run(FakeGood(), CASES[:1], self.dir / "a")
+        with self.assertRaises(FileExistsError):
+            run(FakeGood(), CASES[:1], self.dir / "a")
+
+    def test_compare(self):
+        run(FakeGood(), CASES, self.dir / "a")
+        run(FakeFaulty(), CASES, self.dir / "b")
+        self.assertEqual(compare(self.dir / "a", self.dir / "b")["difference"], -1)
+
+    def test_failed_requests_are_errors_and_block_compare(self):
+        run(FakeGood(), CASES, self.dir / "a")
+        summary = run(Failing(), CASES, self.dir / "b")
+        self.assertEqual((summary["errors"], summary["answers"]), (len(CASES), 0))
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            compare(self.dir / "a", self.dir / "b")
+
+    def test_compare_refuses_different_cases(self):
+        run(FakeGood(), CASES, self.dir / "a")
+        run(FakeGood(), CASES[:5], self.dir / "b")
+        with self.assertRaisesRegex(ValueError, "cases_digest"):
+            compare(self.dir / "a", self.dir / "b")
 
 
 class Stats(unittest.TestCase):

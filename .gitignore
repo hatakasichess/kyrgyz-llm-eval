@@ -7,3 +7,5 @@ node_modules/
 target/
 __pycache__/
 .venv/
+# Runs of the offline fakes. Runs of real models are kept.
+runs/fake-*/
