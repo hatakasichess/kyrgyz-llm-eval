@@ -1,5 +1,128 @@
 [
   {
+    "id": "con-001",
+    "category": "conversation",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "learner": "Салам! Мен Бишкекте жашайм.",
+    "gloss": "Hi! I live in Bishkek.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-002",
+    "category": "conversation",
+    "scene": "clothes_shop",
+    "help_lang": "en",
+    "learner": "Бул көйнөк кымбатпы?",
+    "gloss": "Is this dress expensive?",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-003",
+    "category": "conversation",
+    "scene": "guesthouse",
+    "help_lang": "ru",
+    "learner": "Бизге эки орун керек.",
+    "gloss": "We need two places to sleep.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "ask_reviewer": "Is «орун» natural for a bed in a guesthouse, or would you say «бөлмө» or «керебет»?",
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-004",
+    "category": "conversation",
+    "scene": "bakery",
+    "help_lang": "en",
+    "history": [
+      {
+        "who": "partner",
+        "text": "Саламатсызбы! Сизге эмне керек?"
+      }
+    ],
+    "learner": "Мага эки нан бериңиз.",
+    "gloss": "Give me two loaves of bread, please.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-005",
+    "category": "conversation",
+    "scene": "classmate",
+    "help_lang": "ru",
+    "history": [
+      {
+        "who": "partner",
+        "text": "Сен эмнени жакшы көрөсүң?"
+      }
+    ],
+    "known_words": [
+      "музыка",
+      "ыр",
+      "кино",
+      "китеп",
+      "жакшы",
+      "көрөм"
+    ],
+    "learner": "Мен музыканы жакшы көрөм.",
+    "gloss": "I like music.",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
+    "id": "con-006",
+    "category": "conversation",
+    "scene": "bus",
+    "help_lang": "en",
+    "learner": "Эртең мектепке барам.",
+    "gloss": "I am going to school tomorrow. (No pronoun: this is correct and must not be corrected.)",
+    "expect": {
+      "correction": "none",
+      "help": "none"
+    },
+    "review": {
+      "status": "needs_review",
+      "by": null,
+      "date": null
+    }
+  },
+  {
     "id": "err-001",
     "category": "error",
     "scene": "classmate",

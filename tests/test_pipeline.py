@@ -2,6 +2,7 @@ import copy
 import unittest
 
 from kyeval.cases import load, problems
+from kyeval.prompt import system_prompt, user_message
 
 CASES = load()
 
@@ -22,6 +23,19 @@ class CaseFiles(unittest.TestCase):
             cases = copy.deepcopy(CASES)
             change(cases[index])
             self.assertTrue(problems(cases))
+
+class Prompt(unittest.TestCase):
+    def test_history_and_known_words(self):
+        case = next(c for c in CASES if c.get("history") and c.get("known_words"))
+        self.assertIn(case["history"][0]["text"], user_message(case))
+        self.assertTrue(user_message(case).endswith(case["learner"]))
+        self.assertIn(case["known_words"][0], system_prompt(case))
+
+    def test_expectations_never_reach_the_model(self):
+        for c in CASES:
+            if c.get("reference"):
+                self.assertNotIn(c["reference"], system_prompt(c) + user_message(c))
+
 
 if __name__ == "__main__":
     unittest.main()
