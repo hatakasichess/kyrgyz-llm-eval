@@ -1,7 +1,8 @@
 import copy
 import unittest
+from pathlib import Path
 
-from kyeval.cases import load, problems
+from kyeval.cases import load, problems, review_sheet
 from kyeval.prompt import system_prompt, user_message
 
 CASES = load()
@@ -23,6 +24,16 @@ class CaseFiles(unittest.TestCase):
             cases = copy.deepcopy(CASES)
             change(cases[index])
             self.assertTrue(problems(cases))
+
+    def test_review_sheet_has_every_open_case(self):
+        sheet = review_sheet(CASES)
+        for c in CASES:
+            self.assertEqual(f"## {c['id']} " in sheet, c["review"]["status"] != "reviewed")
+
+    def test_review_file_is_up_to_date(self):
+        path = Path(__file__).resolve().parent.parent / "REVIEW.md"
+        self.assertEqual(path.read_text("utf-8"), review_sheet(CASES))
+
 
 class Prompt(unittest.TestCase):
     def test_history_and_known_words(self):
