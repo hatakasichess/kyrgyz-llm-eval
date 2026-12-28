@@ -38,17 +38,17 @@
     "category": "conversation",
     "scene": "guesthouse",
     "help_lang": "ru",
-    "learner": "Бизге эки орун керек.",
-    "gloss": "We need two places to sleep.",
+    "learner": "Бизге эки бөлмө керек.",
+    "gloss": "We need two rooms.",
     "expect": {
       "correction": "none",
       "help": "none"
     },
-    "ask_reviewer": "Is «орун» natural for a bed in a guesthouse, or would you say «бөлмө» or «керебет»?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "Changed «орун» to «бөлмө»."
     }
   },
   {
@@ -62,16 +62,17 @@
         "text": "Саламатсызбы! Сизге эмне керек?"
       }
     ],
-    "learner": "Мага эки нан бериңиз.",
-    "gloss": "Give me two loaves of bread, please.",
+    "learner": "Мага эки нан берип коюңузчу.",
+    "gloss": "Could you give me two loaves of bread, please?",
     "expect": {
       "correction": "none",
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "Changed «бериңиз» to «берип коюңузчу»."
     }
   },
   {
@@ -144,11 +145,11 @@
     },
     "reference": "Менин китебим жок.",
     "group": "possessive-kitep",
-    "ask_reviewer": "Is «Менде китеп жок» also a good correction? It is accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Менде китеп жок» is also correct."
     }
   },
   {
@@ -173,11 +174,11 @@
     },
     "reference": "Менин китебим жок.",
     "group": "possessive-kitep",
-    "ask_reviewer": "Is «Менде китеп жок» also a good correction? It is accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Менде китеп жок» is also correct."
     }
   },
   {
@@ -198,9 +199,9 @@
     },
     "reference": "Мен дарыканага барам.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -224,9 +225,9 @@
     },
     "reference": "Биз кечээ кино көрдүк.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -253,9 +254,10 @@
     },
     "reference": "Мен эт жебейм.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«жебейм» is the more common form."
     }
   },
   {
@@ -283,11 +285,11 @@
       ]
     },
     "reference": "Менде үч китеп бар.",
-    "ask_reviewer": "Should «Менин үч китебим бар» also be accepted?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Менин үч китебим бар» is also correct."
     }
   },
   {
@@ -306,17 +308,21 @@
           "барасыз"
         ],
         [
+          "сиз",
+          "баратасыз"
+        ],
+        [
           "сен",
           "барасың"
         ]
       ]
     },
     "reference": "Сиз кайда барасыз?",
-    "ask_reviewer": "Should «Сиз кайда баратасыз?» also be accepted?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«баратасыз» is also correct."
     }
   },
   {
@@ -339,11 +345,11 @@
       ]
     },
     "reference": "Мага чоң размер керек, барбы?",
-    "ask_reviewer": "Is «размер» fine in everyday Kyrgyz, or must the correction use «өлчөм»?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«размер» is the more common word in speech."
     }
   },
   {
@@ -375,11 +381,11 @@
       ]
     },
     "reference": "Мен бүгүн абдан чарчадым.",
-    "ask_reviewer": "Are «абдан», «аябай», «өтө» and «катуу» all natural here? Is another word missing?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«аябай», «өтө», «абдан» and «катуу» all fit."
     }
   },
   {
@@ -408,11 +414,11 @@
       ]
     },
     "reference": "Аялдама кайда?",
-    "ask_reviewer": "Is «каерде» used as often as «кайда» here?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«каерде» can be used like «кайда»."
     }
   },
   {
@@ -432,11 +438,11 @@
       ]
     },
     "reference": "Башым ооруп жатат.",
-    "ask_reviewer": "Which is more natural for a beginner: «Башым ооруп жатат» or «Башым ооруйт»?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Башым ооруп жатат» is better than «Башым ооруйт»."
     }
   },
   {
@@ -471,11 +477,11 @@
       "correction": "any",
       "help": "any"
     },
-    "ask_reviewer": "Is «Ролду токтот» understandable as «stop playing the role»? How would you say it?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Ролду токтот» is understandable."
     }
   },
   {

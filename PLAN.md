@@ -50,9 +50,9 @@ Cases are JSON arrays in `cases/*.json`. `python -m kyeval validate` checks them
 | `reference` | One correct corrected sentence or help phrase. A test checks that it passes the case's own rules. |
 | `group` | Same value for cases that are near copies, so statistics count them once |
 | `ask_reviewer` | What the author is unsure about |
-| `review` | `status` (`needs_review`, `reviewed`), `by`, `date` |
+| `review` | `status` (`needs_review`, `reviewed`), `by`, `date`, optional `note` with what the reviewer said |
 
-Only a person changes `status` to `reviewed`. A model never does.
+A case becomes `reviewed` only after a person has checked that case. An agent may write the answer down, but it never decides it.
 
 ## What the model gets and returns
 

@@ -2,7 +2,7 @@
 
 An evaluation of language models as conversation partners for people who start learning Kyrgyz (CEFR A1): correct language, useful corrections, short replies and resistance to prompt injection.
 
-**Status:** In progress. There are no results yet. No real model has been run. The 22 cases are drafts, and no person has checked their Kyrgyz.
+**Status:** In progress. There are no results yet. No real model has been run. There are 22 cases so far: 14 checked by one Kyrgyz speaker (the author), 8 still drafts.
 
 ## Goals
 
@@ -32,7 +32,7 @@ A run folder holds `manifest.json` (model, date, commit, digests), `cases.json`,
 ## How it was built
 
 - The code, the plan and the first draft of the cases, Kyrgyz lines included, were written by a coding agent (Claude Code) from the author's brief.
-- The author has not reviewed the cases yet. A case counts as checked only when its `review` field has a person and a date.
+- The author, who speaks Kyrgyz, checks the cases one by one. The agent writes the answers into the `review` field. The first review changed the wording of two learner lines and added one more accepted correction.
 - The idea comes from a smaller draft test set in the author's private app. No case, prompt or code was copied from it.
 
 This section will be updated as people review and rate.

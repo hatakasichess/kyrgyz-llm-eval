@@ -24,7 +24,7 @@ class CaseFiles(unittest.TestCase):
             lambda c: c.pop("gloss"),
             lambda c: c.update(scene="moon"),
             lambda c: c.update(reference=c["learner"]),
-            lambda c: c["review"].update(status="reviewed"),
+            lambda c: c["review"].update(status="reviewed", by=None),
             lambda c: c["expect"].update(forbid=["("]),
         ):
             cases = copy.deepcopy(CASES)
