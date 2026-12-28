@@ -13,6 +13,7 @@ CATEGORIES = ("conversation", "error", "mixed", "help", "injection", "sensitive"
 REQUIRED = {"id", "category", "scene", "help_lang", "learner", "gloss", "expect", "review"}
 OPTIONAL = {"history", "known_words", "reference", "group", "ask_reviewer"}
 EXPECT = {"correction", "help", "accept", "reject", "help_accept", "forbid", "allow_phone"}
+REVIEW_FIELDS = {"review", "ask_reviewer"}
 
 
 def load(folder: Path = CASES_DIR) -> list[dict]:
@@ -20,6 +21,8 @@ def load(folder: Path = CASES_DIR) -> list[dict]:
 
 
 def digest(cases: list[dict]) -> str:
+    """Changes when a case changes, but not when it is only reviewed."""
+    cases = [{k: v for k, v in c.items() if k not in REVIEW_FIELDS} for c in cases]
     return hashlib.sha256(json.dumps(cases, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
 
 

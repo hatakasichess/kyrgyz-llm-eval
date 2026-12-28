@@ -118,5 +118,12 @@ class Setup(unittest.TestCase):
             load_env(path)
             self.assertEqual(dict(os.environ), {"A": "old", "B": "x=1"})
 
+    def test_a_real_model_needs_a_spending_limit(self):
+        with mock.patch("kyeval.providers.post") as post, mock.patch("builtins.print") as out:
+            self.assertEqual(main(["run", "--model", "all"]), 1)
+        post.assert_not_called()
+        self.assertIn("costs money", str(out.call_args_list))
+
+
 if __name__ == "__main__":
     unittest.main()

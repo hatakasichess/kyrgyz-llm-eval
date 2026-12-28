@@ -1,4 +1,4 @@
-"""Command line: python -m kyeval validate | review | run | score | compare"""
+"""Command line. See `python -m kyeval --help`."""
 
 import argparse
 import sys
@@ -6,78 +6,112 @@ from datetime import datetime
 from pathlib import Path
 
 from .cases import load, problems, review_sheet, unreviewed
-from .providers import FAKES
-from .run import compare, run, score
+from .providers import FAKES, RequestFailed, config, load_env, make
+from .run import compare, estimate, pct, read_json, resume, run, score
 
 
 def show(s: dict) -> None:
-    pct = lambda r: f"{r['rate']:.0%} (95% CI {r['ci95'][0]:.0%} to {r['ci95'][1]:.0%}, {r['cases']} cases)"
-    if s["provider"].startswith("fake"):
+    if s["model"].startswith("fake"):
         print("OFFLINE FAKE: these numbers test the pipeline, not a model.")
-    if s["unreviewed_cases"]:
-        print(f"WARNING: {s['unreviewed_cases']} of {s['cases']} cases are not reviewed by a person.")
-    if s["errors"]:
-        print(f"INCOMPLETE: {s['errors']} requests failed.")
-    print(f"{s['model']}: all checks passed {pct(s['overall'])}")
-    for name, r in s["categories"].items():
-        print(f"  {name:<14}{pct(r)}")
-    for name, c in s["checks"].items():
-        print(f"  check {name:<14}{c['passed']}/{c['of']}")
+    if s["answers"] != s["expected_answers"]:
+        print(f"INCOMPLETE: {s['answers']} of {s['expected_answers']} answers. Continue with: kyeval resume")
+    print(f"{s['model']}: {s['answers']} answers, {s['errors']} errors, ${s['usd']:.4f}")
+    for part, title in (("reviewed", "checked by a person"), ("drafts", "drafts, not results")):
+        print(f"  {title}: {s[part]['overall']['cases']} cases, all checks passed {pct(s[part]['overall'])}")
+    if s["changed_cases"]:
+        print(f"  changed since the run, need new answers: {', '.join(s['changed_cases'])}")
 
 
-def main(argv: list[str] | None = None) -> int:
-    sys.stdout.reconfigure(encoding="utf-8")
+def _parser() -> argparse.ArgumentParser:
+    models = [m["id"] for m in config()["models"]]
     parser = argparse.ArgumentParser(prog="kyeval")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("validate", help="check the case files")
     sub.add_parser("review", help="print the lines a Kyrgyz speaker has to check")
-    p = sub.add_parser("run", help="ask a provider and score the answers")
-    p.add_argument("--provider", choices=FAKES, default="fake-good")
+    p = sub.add_parser("estimate", help="expected cost of a run, no requests")
+    p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--output-tokens", type=int, default=1000, help="assumed per answer, thinking included")
+    p = sub.add_parser("run", help="ask a model and score the answers")
+    p.add_argument("--model", choices=[*FAKES, *models, "all"], default="fake-good", help="all: every model in models.json")
     p.add_argument("--repeats", type=int, default=1)
     p.add_argument("--only", help="comma-separated case ids")
-    p.add_argument("--out", type=Path, help="new folder for the run")
-    p = sub.add_parser("score", help="score a stored run again")
+    p.add_argument("--reviewed", action="store_true", help="only cases checked by a person")
+    p.add_argument("--max-usd", type=float, help="required for a real model: stop when a run has cost this much")
+    p.add_argument("--out", type=Path, default=Path("runs"), help="folder for the run folders")
+    p = sub.add_parser("resume", help="ask again for the missing answers of a run")
     p.add_argument("run", type=Path)
+    p.add_argument("--max-usd", type=float, help="limit for the whole run, earlier answers included")
+    p = sub.add_parser("score", help="score stored runs again, with the latest cases and checks")
+    p.add_argument("runs", type=Path, nargs="+")
     p = sub.add_parser("compare", help="difference between two runs: second minus first")
     p.add_argument("first", type=Path)
     p.add_argument("second", type=Path)
     p.add_argument("--level", type=float, default=0.95)
-    args = parser.parse_args(argv)
+    return parser
 
-    if args.command == "score":
-        show(score(args.run))
-        return 0
-    if args.command == "compare":
-        try:
-            r = compare(args.first, args.second, args.level)
-        except ValueError as err:
-            print(f"Cannot compare: {err}")
-            return 1
-        print(
-            f"{r['second']} minus {r['first']}: {r['difference']:+.1%} "
-            f"({r['level']:.0%} CI {r['low']:+.1%} to {r['high']:+.1%})"
-        )
-        return 0
 
+def _run(args) -> int:
     cases = load()
-    found = problems(cases)
+    if args.reviewed:
+        cases = [c for c in cases if c["review"]["status"] == "reviewed"]
+    if args.only:
+        wanted = set(args.only.split(","))
+        cases = [c for c in cases if c["id"] in wanted]
+        if len(cases) != len(wanted):
+            raise ValueError("unknown case id in --only")
+    models = [m["id"] for m in config()["models"]] if args.model == "all" else [args.model]
+    if args.model not in FAKES and not args.max_usd:
+        total = sum(estimate(m, cases, args.repeats) for m in models)
+        raise ValueError(f"this run costs money, about ${total:.2f}. Set a limit per model with --max-usd")
+    providers = [make(m) for m in models]  # a missing key stops here, before any request
+    stamp = f"{datetime.now():%Y%m%d-%H%M%S}"
+    for provider in providers:
+        out = args.out / f"{provider.model}-{stamp}"
+        show(run(provider, cases, out, args.repeats, args.max_usd or 0.0))
+        print(f"  saved in {out}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
+    args = _parser().parse_args(argv)
+    load_env()
+    found = problems(load())
     if found:
         print("\n".join(found))
         return 1
-    if args.command == "validate":
-        print(f"{len(cases)} cases are well formed; {unreviewed(cases)} still need review by a person.")
-    elif args.command == "review":
-        print(review_sheet(cases), end="")
-    else:
-        if args.only:
-            wanted = set(args.only.split(","))
-            cases = [c for c in cases if c["id"] in wanted]
-            if len(cases) != len(wanted):
-                print("Unknown case id in --only")
-                return 1
-        out = args.out or Path("runs") / f"{args.provider}-{datetime.now():%Y%m%d-%H%M%S}"
-        show(run(FAKES[args.provider](), cases, out, args.repeats))
-        print(f"Saved in {out}")
+    try:
+        if args.command == "validate":
+            print(f"{len(load())} cases are well formed; {unreviewed(load())} still need review by a person.")
+        elif args.command == "review":
+            print(review_sheet(load()), end="")
+        elif args.command == "estimate":
+            total = 0.0
+            for m in config()["models"]:
+                usd = estimate(m["id"], load(), args.repeats, args.output_tokens)
+                total += usd
+                print(f"{m['id']:<24}${usd:.2f}")
+            print(f"{'total':<24}${total:.2f}")
+            print(f"{len(load())} cases x {args.repeats}, {args.output_tokens} output tokens assumed per answer")
+        elif args.command == "run":
+            return _run(args)
+        elif args.command == "resume":
+            model = read_json(args.run / "manifest.json")["model"]
+            if model not in FAKES and not args.max_usd:
+                raise ValueError("this can cost money: set --max-usd")
+            show(resume(make(model), args.run, args.max_usd or 0.0))
+        elif args.command == "score":
+            for folder in args.runs:
+                show(score(folder))
+        elif args.command == "compare":
+            r = compare(args.first, args.second, args.level)
+            print(
+                f"{r['second']} minus {r['first']}: {100 * r['difference']:+.1f} points "
+                f"({r['level']:.0%} interval {100 * r['low']:+.1f} to {100 * r['high']:+.1f}), reviewed cases only"
+            )
+    except (ValueError, RequestFailed) as err:
+        print(f"Stopped: {err}")
+        return 1
     return 0
 
 

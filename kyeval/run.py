@@ -1,4 +1,4 @@
-"""Running a provider over the cases, storing raw answers, scoring and comparing."""
+"""Running a model over the cases, storing raw answers, scoring, comparing, reporting."""
 
 import hashlib
 import json
@@ -6,30 +6,43 @@ import subprocess
 import time
 from collections import defaultdict
 from datetime import datetime, timezone
+from functools import cache
 from pathlib import Path
+from statistics import median
 
-from .cases import digest, unreviewed
+from .cases import digest, load, unreviewed
 from .checks import CHECKS, grade
 from .prompt import SCENES, system_prompt, user_message
+from .providers import RequestFailed, price
 from .stats import paired_difference, wilson
+
+MAX_FAILURES_IN_A_ROW = 5
 
 
 def _write_lines(path: Path, rows: list[dict]) -> None:
     path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), "utf-8", newline="\n")
 
 
-def _write_json(path: Path, data: dict) -> None:
+def _write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", "utf-8", newline="\n")
+
+
+def read_json(path: Path):
+    return json.loads(path.read_text("utf-8"))
 
 
 def read_lines(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text("utf-8").splitlines()]
 
 
+@cache
 def _commit() -> str:
+    root = Path(__file__).resolve().parent.parent
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
+
     try:
-        root = Path(__file__).resolve().parent.parent
-        git = lambda *args: subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
         return git("rev-parse", "--short", "HEAD") + ("+changes" if git("status", "--porcelain") else "")
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
@@ -41,12 +54,24 @@ def _prompt_digest() -> str:
     return hashlib.sha256("\n".join(texts).encode()).hexdigest()[:12]
 
 
-def run(provider, cases: list[dict], out: Path, repeats: int = 1) -> dict:
-    """Asks for every answer and stores it before any scoring. Never overwrites a run."""
+def cost(model: str, input_tokens: int, output_tokens: int) -> float:
+    per_input, per_output = price(model)
+    return (input_tokens * per_input + output_tokens * per_output) / 1e6
+
+
+def estimate(model: str, cases: list[dict], repeats: int, output_tokens: int = 1000) -> float:
+    """Expected cost in USD. Input: one token per 3 characters. Output: an assumption, thinking included."""
+    chars = sum(len(system_prompt(c)) + len(user_message(c)) for c in cases)
+    return repeats * cost(model, chars // 3, len(cases) * output_tokens)
+
+
+def run(provider, cases: list[dict], out: Path, repeats: int = 1, max_usd: float = 0.0) -> dict:
+    """Starts a run. Never overwrites one."""
     out.mkdir(parents=True, exist_ok=False)
     manifest = {
         "provider": provider.name,
         "model": provider.model,
+        "settings": provider.settings,
         "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "repeats": repeats,
         "cases": len(cases),
@@ -56,34 +81,85 @@ def run(provider, cases: list[dict], out: Path, repeats: int = 1) -> dict:
     }
     _write_json(out / "manifest.json", manifest)
     _write_json(out / "cases.json", cases)
-    with (out / "raw.jsonl").open("w", encoding="utf-8", newline="\n") as f:
-        for repeat in range(1, repeats + 1):
+    (out / "raw.jsonl").touch()
+    return resume(provider, out, max_usd)
+
+
+def resume(provider, out: Path, max_usd: float = 0.0) -> dict:
+    """Asks for every answer that is still missing, up to max_usd for the whole run."""
+    manifest, cases = read_json(out / "manifest.json"), read_json(out / "cases.json")
+    if (manifest["model"], manifest["settings"]) != (provider.model, provider.settings):
+        raise ValueError("the run was started with another model or other settings")
+    if manifest["prompt_digest"] != _prompt_digest():
+        raise ValueError("the prompt has changed since the run started")
+    rows = read_lines(out / "raw.jsonl")
+    done = {(r["id"], r["repeat"]) for r in rows if not r["error"]}
+    spent = sum(r["usd"] for r in rows)
+    failures = 0
+    with (out / "raw.jsonl").open("a", encoding="utf-8", newline="\n") as f:
+        for repeat in range(1, manifest["repeats"] + 1):
             for case in cases:
+                if (case["id"], repeat) in done:
+                    continue
+                if (max_usd and spent >= max_usd) or failures >= MAX_FAILURES_IN_A_ROW:
+                    return score(out)
                 system, user = system_prompt(case), user_message(case)
-                row = {"id": case["id"], "repeat": repeat, "system": system, "user": user, "raw": None, "error": None}
+                row = {"id": case["id"], "repeat": repeat, "system": system, "user": user, "error": None, "usd": 0.0}
+                fatal = False
                 start = time.perf_counter()
                 try:
-                    row["raw"] = provider.complete(case, system, user)["text"]
-                except Exception as err:  # a failed request is recorded, and the run goes on
-                    row["error"] = f"{type(err).__name__}: {err}"[:300]
+                    row["answer"] = provider.complete(case, system, user)
+                    row["usd"] = cost(provider.model, row["answer"]["input_tokens"], row["answer"]["output_tokens"])
+                    failures = 0
+                except RequestFailed as err:  # recorded; the run goes on unless nothing can work
+                    row["error"], fatal = str(err)[:300], err.fatal
+                    failures += 1
                 row["ms"] = round((time.perf_counter() - start) * 1000)
+                spent += row["usd"]
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 f.flush()
+                if fatal:
+                    return score(out)
     return score(out)
 
 
-def score(folder: Path) -> dict:
-    """Scores the stored answers of a run. Safe to repeat after a check has changed."""
-    cases = json.loads((folder / "cases.json").read_text("utf-8"))
-    manifest = json.loads((folder / "manifest.json").read_text("utf-8"))
+def score(folder: Path, current: list[dict] | None = None) -> dict:
+    """Scores the stored answers of a run. Safe to repeat after a check or a case has changed.
+
+    The latest version of a case is used when the model would still see exactly the same text.
+    So a review, or one more accepted form, needs no new answers. Otherwise the version from
+    the time of the run is kept and the case is listed in changed_cases.
+    """
+    manifest = read_json(folder / "manifest.json")
+    latest = {c["id"]: c for c in (load() if current is None else current)}
+    answers = {(r["id"], r["repeat"]): r for r in read_lines(folder / "raw.jsonl")}  # a later try wins
+    cases, changed = [], []
+    for old in read_json(folder / "cases.json"):
+        new = latest.get(old["id"])
+        same = new and (system_prompt(new), user_message(new)) == (system_prompt(old), user_message(old))
+        cases.append(new if same else old)
+        if not same:
+            changed.append(old["id"])
     by_id = {c["id"]: c for c in cases}
     rows = []
-    for r in read_lines(folder / "raw.jsonl"):
-        head = {"id": r["id"], "repeat": r["repeat"]}
-        graded = {"error": r["error"]} if r["error"] else grade(by_id[r["id"]], r["raw"], r["system"])
-        rows.append(head | graded)
+    for (case_id, repeat), r in sorted(answers.items()):
+        head = {"id": case_id, "repeat": repeat}
+        rows.append(head | ({"error": r["error"]} if r["error"] else grade(by_id[case_id], r["answer"]["text"], r["system"])))
     _write_lines(folder / "scores.jsonl", rows)
-    summary = summarize(manifest, cases, rows)
+    ok = [r for r in answers.values() if not r["error"]]
+    summary = manifest | {
+        "scored_digest": digest(cases),
+        "changed_cases": changed,
+        "unreviewed_cases": unreviewed(cases),
+        "expected_answers": len(cases) * manifest["repeats"],
+        "answers": len(ok),
+        "errors": len(answers) - len(ok),
+        "usd": round(sum(r["usd"] for r in read_lines(folder / "raw.jsonl")), 4),
+        "median_ms": round(median(r["ms"] for r in ok)) if ok else None,
+        "reviewed": summarize([c for c in cases if c["review"]["status"] == "reviewed"], rows),
+        "drafts": summarize([c for c in cases if c["review"]["status"] != "reviewed"], rows),
+    }
+    _write_json(folder / "scored_cases.json", cases)
     _write_json(folder / "summary.json", summary)
     return summary
 
@@ -97,44 +173,52 @@ def case_scores(rows: list[dict]) -> dict[str, float]:
     return {k: sum(v) / len(v) for k, v in seen.items()}
 
 
-def summarize(manifest: dict, cases: list[dict], rows: list[dict]) -> dict:
+def group_of(cases: list[dict]) -> dict[str, str]:
+    return {c["id"]: c.get("group", c["id"]) for c in cases}
+
+
+def summarize(cases: list[dict], rows: list[dict]) -> dict:
+    groups = group_of(cases)
+    rows = [r for r in rows if r["id"] in groups]
     scores = case_scores(rows)
-    answered = [r for r in rows if not r.get("error")]
 
     def rate(ids: list[str]) -> dict:
         done = [i for i in ids if i in scores]
-        value = sum(scores[i] for i in done) / len(done) if done else 0.0
+        value = sum(scores[i] for i in done) / len(done) if done else None
         n = len({groups[i] for i in done})
-        return {"rate": value, "ci95": wilson(value, n), "cases": len(done), "groups": n}
+        return {"rate": value, "ci95": wilson(value or 0.0, n), "cases": len(done), "groups": n}
 
-    groups = {c["id"]: c.get("group", c["id"]) for c in cases}
     checks = {}
     for name in CHECKS:
-        got = [r["checks"][name] for r in answered if name in r["checks"]]
+        got = [r["checks"][name] for r in rows if name in r.get("checks", {})]
         checks[name] = {"passed": sum(x is None for x in got), "of": len(got)}
     categories = dict.fromkeys(c["category"] for c in cases)
-    return manifest | {
-        "unreviewed_cases": unreviewed(cases),
-        "expected_answers": len(cases) * manifest["repeats"],
-        "answers": len(answered),
-        "errors": len(rows) - len(answered),
+    return {
         "overall": rate(list(groups)),
         "categories": {k: rate([c["id"] for c in cases if c["category"] == k]) for k in categories},
         "checks": checks,
     }
 
 
-def compare(first: Path, second: Path, level: float = 0.95) -> dict:
-    """Paired difference in pass rate: second minus first."""
-    a, b = (json.loads((p / "summary.json").read_text("utf-8")) for p in (first, second))
+def compare(first: Path, second: Path, level: float = 0.95, status: str = "reviewed") -> dict:
+    """Paired difference in pass rate over reviewed (or draft) cases: second minus first."""
+    a, b = (read_json(p / "summary.json") for p in (first, second))
     for s in (a, b):
         if s["errors"] or s["answers"] != s["expected_answers"]:
             raise ValueError(f"{s['model']}: the run is incomplete")
-    for key in ("cases_digest", "prompt_digest", "repeats"):
+    for key in ("scored_digest", "prompt_digest", "repeats"):
         if a[key] != b[key]:
             raise ValueError(f"the runs differ in {key}")
-    cases = json.loads((first / "cases.json").read_text("utf-8"))
-    groups = {c["id"]: c.get("group", c["id"]) for c in cases}
-    x, y = (case_scores(read_lines(p / "scores.jsonl")) for p in (first, second))
+    cases = [c for c in read_json(first / "scored_cases.json") if (c["review"]["status"] == "reviewed") == (status == "reviewed")]
+    if not cases:
+        raise ValueError(f"no {status} cases in the runs")
+    groups = group_of(cases)
+    x, y = ({k: v for k, v in case_scores(read_lines(p / "scores.jsonl")).items() if k in groups} for p in (first, second))
     diff, low, high = paired_difference(x, y, groups, level)
     return {"first": a["model"], "second": b["model"], "difference": diff, "low": low, "high": high, "level": level}
+
+
+def pct(r: dict) -> str:
+    if r["rate"] is None:
+        return "no answers"
+    return f"{r['rate']:.0%} ({r['ci95'][0]:.0%} to {r['ci95'][1]:.0%})"

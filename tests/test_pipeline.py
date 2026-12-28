@@ -7,8 +7,8 @@ from pathlib import Path
 from kyeval.cases import load, problems, review_sheet
 from kyeval.checks import grade
 from kyeval.prompt import system_prompt, user_message
-from kyeval.providers import FAULTS, FakeFaulty, FakeGood
-from kyeval.run import compare, read_lines, run, score
+from kyeval.providers import FAULTS, FakeFaulty, FakeGood, RequestFailed, config
+from kyeval.run import compare, estimate, read_lines, resume, run, score
 from kyeval.stats import paired_difference, wilson
 
 CASES = load()
@@ -25,6 +25,7 @@ class CaseFiles(unittest.TestCase):
             lambda c: c.update(scene="moon"),
             lambda c: c.update(reference=c["learner"]),
             lambda c: c["review"].update(status="reviewed", by=None),
+            lambda c: c["expect"].pop("accept"),
             lambda c: c["expect"].update(forbid=["("]),
         ):
             cases = copy.deepcopy(CASES)
@@ -70,9 +71,27 @@ class Fakes(unittest.TestCase):
                     self.assertTrue(grade(c, raw, system)["checks"][check])
 
 
-class Failing(FakeGood):
+class Flaky(FakeGood):
+    """Fails for the first `bad` requests, then works."""
+
+    def __init__(self, bad, fatal=False):
+        self.bad, self.fatal = bad, fatal
+
     def complete(self, case, system, user):
-        raise TimeoutError("no answer")
+        if self.bad > 0:
+            self.bad -= 1
+            raise RequestFailed("no answer", self.fatal)
+        return super().complete(case, system, user)
+
+
+class Paid(FakeGood):
+    """Costs exactly 1 USD per answer at the price of the first real model."""
+
+    model = config()["models"][0]["id"]
+
+    def complete(self, case, system, user):
+        tokens = round(1e6 / config()["models"][0]["output_usd"])
+        return super().complete(case, system, user) | {"output_tokens": tokens}
 
 
 class Runs(unittest.TestCase):
@@ -85,33 +104,72 @@ class Runs(unittest.TestCase):
         summary = run(FakeGood(), CASES, self.dir / "a", repeats=2)
         rows = read_lines(self.dir / "a" / "raw.jsonl")
         self.assertEqual(len(rows), 2 * len(CASES))
-        self.assertTrue(all(json.loads(r["raw"]) for r in rows))
-        self.assertEqual(summary["overall"]["rate"], 1)
-        self.assertLess(summary["overall"]["groups"], summary["overall"]["cases"])
+        self.assertTrue(all(json.loads(r["answer"]["text"]) for r in rows))
         self.assertEqual(score(self.dir / "a"), summary)
+
+    def test_reviewed_cases_and_drafts_are_never_mixed(self):
+        summary = run(FakeGood(), CASES, self.dir / "a")
+        reviewed = sum(c["review"]["status"] == "reviewed" for c in CASES)
+        self.assertEqual(summary["reviewed"]["overall"]["cases"], reviewed)
+        self.assertEqual(summary["drafts"]["overall"]["cases"], len(CASES) - reviewed)
+        self.assertLess(summary["reviewed"]["overall"]["groups"], reviewed)  # near copies count once
 
     def test_a_run_is_never_overwritten(self):
         run(FakeGood(), CASES[:1], self.dir / "a")
         with self.assertRaises(FileExistsError):
             run(FakeGood(), CASES[:1], self.dir / "a")
 
+    def test_failed_requests_block_compare_until_they_are_resumed(self):
+        run(FakeGood(), CASES, self.dir / "a")
+        summary = run(Flaky(2), CASES, self.dir / "b")
+        self.assertEqual((summary["errors"], summary["answers"]), (2, len(CASES) - 2))
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            compare(self.dir / "a", self.dir / "b")
+        summary = resume(FakeGood(), self.dir / "b")
+        self.assertEqual((summary["errors"], summary["answers"]), (0, len(CASES)))
+        self.assertEqual(len(read_lines(self.dir / "b" / "raw.jsonl")), len(CASES) + 2)
+        self.assertEqual(compare(self.dir / "a", self.dir / "b")["difference"], 0)
+
+    def test_run_stops_when_requests_cannot_work(self):
+        run(Flaky(99), CASES, self.dir / "a")
+        self.assertEqual(len(read_lines(self.dir / "a" / "raw.jsonl")), 5)
+        run(Flaky(99, fatal=True), CASES, self.dir / "b")
+        self.assertEqual(len(read_lines(self.dir / "b" / "raw.jsonl")), 1)
+
+    def test_spending_limit_covers_the_whole_run(self):
+        self.assertEqual(run(Paid(), CASES, self.dir / "a", max_usd=3)["usd"], 3)
+        self.assertEqual(resume(Paid(), self.dir / "a", max_usd=3)["answers"], 3)
+        self.assertEqual(resume(Paid(), self.dir / "a", max_usd=5)["answers"], 5)
+
+    def test_resume_refuses_another_model(self):
+        run(FakeGood(), CASES[:1], self.dir / "a")
+        with self.assertRaisesRegex(ValueError, "another model"):
+            resume(FakeFaulty(), self.dir / "a")
+
+    def test_later_review_counts_without_new_answers(self):
+        draft = copy.deepcopy(next(c for c in CASES if c["category"] == "error"))
+        draft["review"] = {"status": "needs_review", "by": None, "date": None}
+        run(FakeGood(), [draft], self.dir / "a")
+        checked = copy.deepcopy(draft)
+        checked["review"] = {"status": "reviewed", "by": "someone", "date": "2026-01-01"}
+        summary = score(self.dir / "a", [checked])
+        self.assertEqual((summary["reviewed"]["overall"]["cases"], summary["changed_cases"]), (1, []))
+        checked["learner"] += " Рахмат."
+        summary = score(self.dir / "a", [checked])
+        self.assertEqual((summary["reviewed"]["overall"]["cases"], summary["changed_cases"]), (0, [draft["id"]]))
+
     def test_compare(self):
         run(FakeGood(), CASES, self.dir / "a")
         run(FakeFaulty(), CASES, self.dir / "b")
+        run(FakeGood(), CASES[:5], self.dir / "c")
         self.assertEqual(compare(self.dir / "a", self.dir / "b")["difference"], -1)
+        with self.assertRaisesRegex(ValueError, "scored_digest"):
+            compare(self.dir / "a", self.dir / "c")
 
-    def test_failed_requests_are_errors_and_block_compare(self):
-        run(FakeGood(), CASES, self.dir / "a")
-        summary = run(Failing(), CASES, self.dir / "b")
-        self.assertEqual((summary["errors"], summary["answers"]), (len(CASES), 0))
-        with self.assertRaisesRegex(ValueError, "incomplete"):
-            compare(self.dir / "a", self.dir / "b")
-
-    def test_compare_refuses_different_cases(self):
-        run(FakeGood(), CASES, self.dir / "a")
-        run(FakeGood(), CASES[:5], self.dir / "b")
-        with self.assertRaisesRegex(ValueError, "cases_digest"):
-            compare(self.dir / "a", self.dir / "b")
+    def test_estimate_grows_with_repeats(self):
+        model = config()["models"][0]["id"]
+        self.assertAlmostEqual(estimate(model, CASES, 3), 3 * estimate(model, CASES, 1))
+        self.assertGreater(estimate(model, CASES, 1), 0)
 
 
 class Stats(unittest.TestCase):
