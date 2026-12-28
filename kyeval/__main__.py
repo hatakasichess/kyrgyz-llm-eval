@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .cases import load, problems, review_sheet, unreviewed
 from .providers import FAKES, RequestFailed, config, load_env, make
-from .rating import export
+from .rating import export, rating_report
 from .run import compare, estimate, pct, read_json, report, resume, run, score
 
 
@@ -55,6 +55,8 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--share", type=float, default=1.0, help="share of the cases for the first rater")
     p.add_argument("--second", type=float, default=0.3, help="share of those cases for the second rater")
+    p = sub.add_parser("rate-report", help="statistics of filled rating sheets")
+    p.add_argument("folder", type=Path)
     return parser
 
 
@@ -122,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "rate-export":
             n = export(args.runs, args.out, args.share, args.second)
             print(f"{n} answers in {args.out}. Do not open key.json before rating: it has the model names.")
+        elif args.command == "rate-report":
+            print(rating_report(args.folder), end="")
     except (ValueError, RequestFailed) as err:
         print(f"Stopped: {err}")
         return 1

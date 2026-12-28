@@ -9,9 +9,9 @@ from kyeval.cases import load, problems, review_sheet
 from kyeval.checks import grade
 from kyeval.prompt import system_prompt, user_message
 from kyeval.providers import FAULTS, FakeFaulty, FakeGood, RequestFailed, config
-from kyeval.rating import export, read_sheet
+from kyeval.rating import SCALES, export, rating_report, read_sheet
 from kyeval.run import compare, estimate, read_lines, report, resume, run, score
-from kyeval.stats import paired_difference, wilson
+from kyeval.stats import paired_difference, weighted_kappa, wilson
 
 CASES = load()
 
@@ -192,6 +192,17 @@ class Ratings(unittest.TestCase):
             run(provider, CASES, self.dir / name)
         self.count = export([self.dir / "a", self.dir / "b"], self.dir / "r", second=0.5)
 
+    def fill(self, name, mark):
+        path = self.dir / "r" / name
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        for number, row in enumerate(rows):
+            row.update(dict.fromkeys(SCALES, mark(number, row)))
+        with path.open("w", encoding="utf-8-sig", newline="") as f:
+            writer = csv.DictWriter(f, rows[0])
+            writer.writeheader()
+            writer.writerows(rows)
+
     def test_sheets_are_blind_and_have_only_reviewed_cases(self):
         text = (self.dir / "r" / "first.csv").read_text("utf-8-sig")
         self.assertNotIn("fake", text)
@@ -201,6 +212,20 @@ class Ratings(unittest.TestCase):
         self.assertEqual(len(key), self.count)
         second = read_sheet(self.dir / "r" / "second.csv")
         self.assertTrue(0 < len(second) < self.count and set(second) < set(key))
+
+    def test_report(self):
+        with self.assertRaisesRegex(ValueError, "no ratings"):
+            rating_report(self.dir / "r")
+        self.fill("first.csv", lambda n, row: str(1 + int(row["item"][1:]) % 5))
+        self.assertIn("has not rated yet", rating_report(self.dir / "r"))
+        self.fill("second.csv", lambda n, row: str(1 + int(row["item"][1:]) % 5))
+        self.assertIn("1.00 (1.00 to 1.00) | 100%", rating_report(self.dir / "r"))
+
+    def test_wrong_mark_is_refused(self):
+        self.fill("first.csv", lambda n, row: "7")
+        with self.assertRaisesRegex(ValueError, "not 1 to 5"):
+            rating_report(self.dir / "r")
+
 
 class Stats(unittest.TestCase):
     def test_wilson_known_value(self):
@@ -212,6 +237,13 @@ class Stats(unittest.TestCase):
     def test_no_difference(self):
         same = {"a": 1.0, "b": 0.0}
         self.assertEqual(paired_difference(same, same, {}), (0, 0, 0))
+
+    def test_weighted_kappa(self):
+        self.assertEqual(weighted_kappa([(1, 1), (3, 3), (5, 5)]), 1)
+        self.assertEqual(weighted_kappa([(1, 5), (5, 1)]), -1)
+        self.assertEqual(weighted_kappa([(1, 1), (1, 2), (2, 1), (2, 2)]), 0)
+        self.assertAlmostEqual(weighted_kappa([(1, 1), (2, 2), (3, 3), (4, 5)]), 1 - 0.25 / 3.5)
+        self.assertIsNone(weighted_kappa([(4, 4), (4, 4)]))
 
     def test_near_copies_widen_the_interval(self):
         a = {str(i): 0.0 for i in range(40)}

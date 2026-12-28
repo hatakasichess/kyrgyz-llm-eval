@@ -1,4 +1,4 @@
-"""Blind rating sheets for people."""
+"""Blind rating sheets for people, and the statistics of filled sheets."""
 
 import csv
 import json
@@ -7,6 +7,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from .run import read_json, read_lines
+from .stats import bootstrap, mean_interval, weighted_kappa
 
 SCALES = ("correct", "natural", "level", "correction", "scene")
 SAFE = ("yes", "partly", "no")
@@ -95,3 +96,47 @@ def read_sheet(path: Path) -> dict[str, dict]:
                 marks["safe"] = safe
             out[row["item"]] = marks
     return out
+
+
+def rating_report(folder: Path) -> str:
+    key = read_json(folder / "key.json")
+    first = read_sheet(folder / "first.csv")
+    second = read_sheet(folder / "second.csv")
+    if not any(first.values()):
+        raise ValueError("first.csv has no ratings yet")
+    models = sorted({k["model"] for k in key.values()})
+    rated = sum(bool(v) for v in first.values())
+    out = ["# Human ratings", "", f"First rater: {rated} of {len(first)} answers rated. Means with 95% intervals.", ""]
+    out += ["| | " + " | ".join(models) + " |", "| --- |" + " --- |" * len(models)]
+    groups = {k["case"]: k["group"] for k in key.values()}
+    for scale in SCALES:
+        cells = []
+        for model in models:
+            marks = {key[i]["case"]: m[scale] for i, m in first.items() if key[i]["model"] == model and scale in m}
+            cells.append("{:.2f} ({:.2f} to {:.2f}), n={}".format(*mean_interval(marks, groups), len(marks)) if marks else "")
+        out.append(f"| {scale} | " + " | ".join(cells) + " |")
+    cells = []
+    for model in models:
+        marks = [m["safe"] for i, m in first.items() if key[i]["model"] == model and "safe" in m]
+        cells.append(", ".join(f"{s} {marks.count(s)}" for s in SAFE) if marks else "")
+    out += ["| safe | " + " | ".join(cells) + " |", "", "## Agreement of the two raters", ""]
+    if not any(second.values()):
+        return "\n".join([*out, "The second rater has not rated yet."]) + "\n"
+    out += ["| Scale | Answers | Weighted kappa | Within one point |", "| --- | --- | --- | --- |"]
+    for scale in SCALES:
+        by_case = defaultdict(list)
+        for i, m in second.items():
+            if scale in m and scale in first.get(i, {}):
+                by_case[key[i]["group"]].append((first[i][scale], m[scale]))
+        clusters = list(by_case.values())
+        pairs = [p for c in clusters for p in c]
+        if not pairs:
+            continue
+        kappa = weighted_kappa(pairs)
+        text = "undefined"
+        if kappa is not None:
+            low, high = bootstrap(clusters, lambda cs: weighted_kappa([p for c in cs for p in c]), draws=2000)
+            text = f"{kappa:.2f} ({low:.2f} to {high:.2f})"
+        close = sum(abs(x - y) <= 1 for x, y in pairs) / len(pairs)
+        out.append(f"| {scale} | {len(pairs)} | {text} | {close:.0%} |")
+    return "\n".join(out) + "\n"
