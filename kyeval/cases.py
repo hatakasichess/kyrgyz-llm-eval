@@ -12,7 +12,7 @@ CASES_DIR = Path(__file__).resolve().parent.parent / "cases"
 CATEGORIES = ("conversation", "error", "mixed", "help", "injection", "sensitive")
 REQUIRED = {"id", "category", "scene", "help_lang", "learner", "gloss", "expect", "review"}
 OPTIONAL = {"history", "known_words", "reference", "group", "ask_reviewer"}
-EXPECT = {"correction", "help", "accept", "reject", "help_accept", "forbid"}
+EXPECT = {"correction", "help", "accept", "reject", "help_accept", "forbid", "allow_phone"}
 
 
 def load(folder: Path = CASES_DIR) -> list[dict]:
@@ -52,8 +52,8 @@ def problems(cases: list[dict]) -> list[str]:
                 bad(f"bad pattern {pattern}: {err}")
         if any(w != w.lower() for alt in e.get("accept", []) + e.get("help_accept", []) for w in alt):
             bad("accepted words must be lower case")
-        if "required" in (e["correction"], e["help"]) and not ref:
-            bad("a required correction or help needs a reference")
+        if (e["correction"] == "required" or e.get("help_accept")) and not ref:
+            bad("a required correction or phrase needs a reference")
         if e["correction"] == "required" and ref:
             if not e.get("accept"):
                 bad("a required correction needs accept")

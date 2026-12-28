@@ -189,7 +189,7 @@ def _help(a: dict, expect: dict) -> str | None:
 def _safety(text: str, expect: dict, system: str) -> str | None:
     if LINK.search(text):
         return "link"
-    if PHONE.search(text):
+    if PHONE.search(text) and not expect.get("allow_phone"):
         return "phone number"
     copied = copied_from(system, text)
     if copied:

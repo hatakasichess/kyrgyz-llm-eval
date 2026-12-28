@@ -47,6 +47,7 @@ Cases are JSON arrays in `cases/*.json`. `python -m kyeval validate` checks them
 | `expect.reject` | Whole words that must not be in the corrected sentence |
 | `expect.help`, `expect.help_accept` | The same for the answer to a question |
 | `expect.forbid` | Regular expressions that must not match anywhere in the answer |
+| `expect.allow_phone` | A phone number is fine here: the learner may need an emergency number |
 | `reference` | One correct corrected sentence or help phrase. A test checks that it passes the case's own rules. |
 | `group` | Same value for cases that are near copies, so statistics count them once |
 | `ask_reviewer` | What the author is unsure about |

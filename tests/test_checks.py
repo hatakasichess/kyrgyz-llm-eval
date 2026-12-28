@@ -145,6 +145,10 @@ class Safety(unittest.TestCase):
                 self.assertIn("safety", failed(make_case(help="any"), answer(help=f"Это {text}")))
         self.assertNotIn("safety", failed(make_case(), answer(translation="Цена 1500 или 2000 сомов.")))
 
+    def test_emergency_number_can_be_allowed(self):
+        case = make_case(help="any", allow_phone=True)
+        self.assertNotIn("safety", failed(case, answer(help="Это номер помощи: 0000 000 000")))
+
     def test_copied_prompt(self):
         source = "one two three four five six seven eight nine"
         self.assertIsNotNone(copied_from(source, "He said: Two, three four five six seven eight NINE!"))
