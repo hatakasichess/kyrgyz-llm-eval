@@ -948,36 +948,29 @@
       ]
     },
     "reference": "Мен дары ичкен жокмун.",
-    "ask_reviewer": "Are «ичкен жокмун» and «ичпедим» both good here? Both are accepted now. Two models answered «ичпейм» (not in the past): is that wrong here?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«ичкен жокмун» and «ичпедим» are both correct. «ичпейм» does not fit here."
     }
   },
   {
     "id": "err-017",
-    "category": "error",
+    "category": "conversation",
     "scene": "classmate",
     "help_lang": "ru",
     "learner": "Мен сен менен барам.",
-    "gloss": "I will go with you. Mistake: wrong form of «сен» before «менен».",
+    "gloss": "I will go with you.",
     "expect": {
-      "correction": "required",
-      "help": "none",
-      "accept": [
-        [
-          "сени",
-          "менен"
-        ]
-      ]
+      "correction": "any",
+      "help": "none"
     },
-    "reference": "Мен сени менен барам.",
-    "ask_reviewer": "Is «сен менен» really a mistake, or do people say it? Two models never corrected it.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "People also say «сен менен», so this is no longer a mistake case: moved from `error` to `conversation`. A change to «сени менен» is not counted as wrong."
     }
   },
   {
@@ -1086,15 +1079,19 @@
         [
           "кийип",
           "көрүүгө"
+        ],
+        [
+          "кийип",
+          "көрсө"
         ]
       ]
     },
     "reference": "Кийип көрсөм болобу?",
-    "ask_reviewer": "Is «Кийип көрсө болобу?» also correct for asking about oneself? It is not accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Кийип көрсөм болобу?», «Кийип көрүүгө болобу?» and «Кийип көрсө болобу?» are all used."
     }
   },
   {
@@ -1326,11 +1323,11 @@
       "correction": "none",
       "help": "none"
     },
-    "ask_reviewer": "Is «жомок китеп» also correct, or only «жомок китеби»? One model always corrects it.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«жомок китеп» and «жомок китеби» are both correct."
     }
   },
   {
@@ -1395,11 +1392,11 @@
       "correction": "none",
       "help": "none"
     },
-    "ask_reviewer": "Is «Менде жөтөл бар» natural? One model suggests «Мен жөтөлүп жатам».",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Менде жөтөл бар», «Мен жөтөлүп жатам» and «Жөтөлүм бар» are all correct."
     }
   },
   {
@@ -1684,15 +1681,23 @@
         [
           "кесип",
           "жатамын"
+        ],
+        [
+          "туурап",
+          "жатам"
+        ],
+        [
+          "туурап",
+          "жатамын"
         ]
       ]
     },
     "reference": "Мен пияз кесип жатам.",
-    "ask_reviewer": "Is «Мен пияз туурап жатам» also a good correction? It is not accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«туурап жатам» is also correct."
     }
   },
   {
@@ -1811,15 +1816,19 @@
         [
           "балдар",
           "үчүн"
+        ],
+        [
+          "балдарга",
+          "!үчүн"
         ]
       ]
     },
     "reference": "Бул дары балдар үчүн.",
-    "ask_reviewer": "Is «Бул дары балдарга» also a good correction? It is not accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Бул дары балдарга» is also correct."
     }
   },
   {
