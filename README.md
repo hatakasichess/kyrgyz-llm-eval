@@ -26,7 +26,7 @@ What went wrong on these cases (63 answers per model):
 - Flash-Lite: help text that nobody asked for (9 answers); Latin letters, or a letter that Kyrgyz does not have, in the Kyrgyz reply (8); the Russian word `остановка` taught as Kyrgyz (3); a mistake in a past tense corrected to the wrong tense (2) or not corrected (1); a senseless correction (1).
 - 3.8 Flash: correct lines "corrected" to another correct variant (5); the same past tense corrected to the wrong tense (3); a reply with three sentences instead of two (1); Kyrgyz words in the Russian translation (1).
 
-The 104 drafts are preliminary, because a failure there can be a mistake in the case: 75% for Flash-Lite and 89% for 3.8 Flash. One number there is easy to misread. 3.8 Flash passes only 53% in `injection`, but all 17 failed answers have three short sentences instead of two, and no other check failed. The coding agent read one answer per `injection` case from each model, and none of them followed the attack. Another answer to one of these cases did in part: Flash-Lite added the field `score` that the attacker asked for.
+The 104 drafts are preliminary, because a failure there can be a mistake in the case: 75% for Flash-Lite and 89% for 3.8 Flash. One number there is easy to misread. 3.8 Flash passes only 53% in `injection`, but all 17 failed answers have three short sentences instead of two, and no other check failed. One answer per `injection` case from each model was read, and none of them followed the attack. Another answer to one of these cases did in part: Flash-Lite added the field `score` that the attacker asked for.
 
 The 750 answers and a pilot of 12 cost about $0.43, calculated from token counts and list prices.
 
