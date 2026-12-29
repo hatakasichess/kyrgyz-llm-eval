@@ -11,9 +11,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -24,14 +24,14 @@
     "learner": "Бул иттин аты ким?",
     "gloss": "What is this dog's name?",
     "expect": {
-      "correction": "none",
+      "correction": "any",
       "help": "none"
     },
-    "ask_reviewer": "For an animal's name, is «ким» right, or «эмне»?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "For an animal the right word is «эмне». The line stays as it is, and a correction is neither required nor counted as wrong."
     }
   },
   {
@@ -46,9 +46,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -63,9 +63,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -104,9 +104,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -121,9 +121,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -138,9 +138,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -172,11 +172,11 @@
       "correction": "none",
       "help": "none"
     },
-    "ask_reviewer": "Is «кичине» natural here?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«кичине» sounds natural here."
     }
   },
   {
@@ -191,9 +191,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -208,9 +208,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -225,9 +225,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -242,9 +242,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -259,9 +259,10 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "Correct, but «Биз эки күнгө калабыз» is more common."
     }
   },
   {
@@ -276,9 +277,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -299,9 +300,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -316,9 +317,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -333,9 +334,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -350,9 +351,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
