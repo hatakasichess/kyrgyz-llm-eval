@@ -44,7 +44,7 @@ def _commit() -> str:
         return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=True).stdout.strip()
 
     try:
-        return git("rev-parse", "--short", "HEAD") + ("+changes" if git("status", "--porcelain") else "")
+        return git("rev-parse", "--short", "HEAD") + ("+changes" if git("status", "--porcelain", "--", ".", ":!runs") else "")
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
 
