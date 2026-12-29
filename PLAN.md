@@ -10,7 +10,7 @@ One answer is judged on five things: it follows the output format, it is short, 
 | --- | --- | --- |
 | 1 | Plan, runner with offline fake providers, tests | done |
 | 2 | Adapters for real models, cost limit, resume, reports, blind rating sheets | done, tested without the network |
-| 3 | 125 cases written; all reviewed by a Kyrgyz speaker; case set frozen and tagged | written, 103 reviewed |
+| 3 | 125 cases written; all reviewed by a Kyrgyz speaker; case set frozen and tagged | written, 113 reviewed |
 | 4 | 3 to 4 models, 3 answers per case, every raw answer stored | 2 Gemini models done, before the review was complete |
 | 5 | Human ratings, second rater on a sample | not started |
 | 6 | README with results and limits, final dataset card | early results, card drafted |
