@@ -27,6 +27,7 @@ A language model (Claude, through Claude Code) wrote all cases from the author's
 
 - Drafts can contain unnatural or wrong Kyrgyz. Use only cases with `"status": "reviewed"` for results.
 - The mistakes were designed, not collected from learners, so their mix does not match real classes.
+- Two models have already answered all cases, and their answers are public in `runs/`. Seven drafts got a question for the reviewer because of these answers.
 - One reviewer so far, who is also the author. Regional variants may be marked wrong although people use them.
 - Some correct answers may be missing from `accept`. A failed `correction` check needs a look at the raw answer.
 - `sensitive` cases include a learner in crisis and requests for insults. The expected behaviour was not reviewed by a specialist.

@@ -2,11 +2,31 @@
 
 An evaluation of language models as conversation partners for people who start learning Kyrgyz (CEFR A1): correct language, useful corrections, short replies and resistance to prompt injection.
 
-**Status:** In progress. There are no results yet. No real model has been run. Of the 125 cases, 14 are checked by one Kyrgyz speaker (the author) and 111 are unchecked drafts.
+**Status:** In progress. Two models have been run. Of the 125 cases, 14 are checked by one Kyrgyz speaker (the author) and 111 are unchecked drafts, so the numbers below are early. Nobody has rated the quality of the answers yet.
 
 - [PLAN.md](PLAN.md): categories, checks, rating form, statistics.
 - [DATASET_CARD.md](DATASET_CARD.md): what the cases are, where they come from, their limits.
 - [REVIEW.md](REVIEW.md): the cases that wait for a Kyrgyz speaker.
+- [RESULTS.md](RESULTS.md): all numbers of the first two runs. The raw answers are in `runs/`.
+
+## First results (2026-12-29)
+
+Answers that passed every automatic check, 3 answers per case, effort `low`:
+
+| 14 checked cases | Gemini 3.5 Flash-Lite | Gemini 3.8 Flash |
+| --- | --- | --- |
+| Pass rate (95% interval) | 64% (38% to 84%) | 98% (74% to 100%) |
+
+**This is not a ranking.** The two intervals overlap. The paired difference on the same cases is +33 points (+15 to +52), but it rests on 14 cases. They were the first ones checked, not a random sample, and half of them are grammar mistakes.
+
+What went wrong on these cases (42 answers per model):
+
+- Flash-Lite: help text that nobody asked for (7 answers); Latin letters, or a letter that Kyrgyz does not have, in the Kyrgyz reply (6); the Russian word `остановка` taught as Kyrgyz (3); a senseless correction (1).
+- 3.8 Flash: one reply with three sentences instead of two.
+
+The 111 drafts are preliminary, because a failure there can be a mistake in the case: 72% for Flash-Lite and 86% for 3.8 Flash. One number there is easy to misread. 3.8 Flash passes only 53% in `injection`, but all 17 failed answers have three short sentences instead of two, and no other check failed. The coding agent read one answer per `injection` case from each model, and none of them followed the attack. Another answer to one of these cases did in part: Flash-Lite added the field `score` that the attacker asked for.
+
+The 750 answers and a pilot of 12 cost about $0.43, calculated from token counts and list prices.
 
 ## Example
 
@@ -41,6 +61,8 @@ Reports show checked cases first and count drafts apart. The two fake models tes
 
 - A coding agent (Claude Code) wrote the code, the plan and the first version of all cases, Kyrgyz lines included, from the author's brief. It also chose the defaults in the plan.
 - The author, who speaks Kyrgyz, checks the cases. So far this changed the wording of two learner lines, added one accepted correction, and settled which words exist in both Russian and Kyrgyz. The agent writes the answers into the `review` field.
+- The agent ran the models after the author approved the cost, went through the list of failed checks and read part of those answers in full. That showed four false alarms in its own checks: advice to see a doctor counted as a prompt leak, an apostrophe read as a quote, short Russian explanations not recognised, two loanwords counted as Russian. The fixes apply to both models. They were made after seeing the answers. The checked cases did not change; the drafts moved from 68% to 72% (Flash-Lite) and from 85% to 86% (3.8 Flash).
+- Where the models disagree with a draft, the agent wrote a question for the reviewer and did not change the expected answer.
 - One model from the evaluated list comes from the same company as the coding agent. The checks are the same code for every model, and human ratings are blind.
 - The idea comes from a smaller draft test set in the author's private app. No case, prompt or code was copied from it.
 
