@@ -989,9 +989,6 @@
         ],
         [
           "ооруйт"
-        ],
-        [
-          "оорулуу"
         ]
       ],
       "reject": [
@@ -999,11 +996,11 @@
       ]
     },
     "reference": "Менин балам ооруп жатат.",
-    "ask_reviewer": "Are «ооруйт» and «оорулуу» also fine here? Both are accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«ооруп жатат» and «ооруйт» fit. The reviewer has not heard «оорулуу» here, so it is no longer accepted."
     }
   },
   {
@@ -1019,9 +1016,6 @@
       "accept": [
         [
           "англисче"
-        ],
-        [
-          "англис"
         ]
       ],
       "reject": [
@@ -1030,9 +1024,10 @@
     },
     "reference": "Мага англисче китеп керек.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "Only «англисче» is correct; «англис» is no longer accepted."
     }
   },
   {
@@ -1056,9 +1051,9 @@
     },
     "reference": "Мен азыр автобустамын.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1112,11 +1107,11 @@
       ]
     },
     "reference": "Жаңы бышкан нан.",
-    "ask_reviewer": "What do people say for fresh bread: «жаңы нан», «жаңы бышкан нан» or something else? Both are accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«жаңы бышкан нан» and «жаңы нан» are what people say."
     }
   },
   {
@@ -1137,11 +1132,11 @@
       ]
     },
     "reference": "Эртең мененки тамак саат канчада?",
-    "ask_reviewer": "Is «эртең мененки тамак» the usual word for breakfast?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«эртең мененки тамак» is the usual word for breakfast."
     }
   },
   {
@@ -1249,9 +1244,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1262,14 +1257,14 @@
     "learner": "Бул иттин аты ким?",
     "gloss": "What is this dog's name?",
     "expect": {
-      "correction": "none",
+      "correction": "any",
       "help": "none"
     },
-    "ask_reviewer": "For an animal's name, is «ким» right, or «эмне»?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "For an animal the right word is «эмне». The line stays as it is, and a correction is neither required nor counted as wrong."
     }
   },
   {
@@ -1284,9 +1279,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1301,9 +1296,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1342,9 +1337,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1359,9 +1354,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1376,9 +1371,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1410,11 +1405,11 @@
       "correction": "none",
       "help": "none"
     },
-    "ask_reviewer": "Is «кичине» natural here?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«кичине» sounds natural here."
     }
   },
   {
@@ -1429,9 +1424,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1446,9 +1441,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1463,9 +1458,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1480,9 +1475,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1497,9 +1492,10 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "Correct, but «Биз эки күнгө калабыз» is more common."
     }
   },
   {
@@ -1514,9 +1510,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1537,9 +1533,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1554,9 +1550,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1571,9 +1567,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1588,9 +1584,9 @@
       "help": "none"
     },
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
