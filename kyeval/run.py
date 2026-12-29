@@ -225,6 +225,10 @@ def pct(r: dict) -> str:
     return f"{r['rate']:.0%} ({r['ci95'][0]:.0%} to {r['ci95'][1]:.0%})"
 
 
+# Under this number of checked cases a report warns that it cannot rank models.
+FEW_CASES = 30
+
+
 def _tables(runs: list[dict], part: str) -> list[str]:
     names = [s["model"] for s in runs]
     head = ["| | " + " | ".join(names) + " |", "| --- |" + " --- |" * len(names)]
@@ -249,7 +253,10 @@ def report(folders: list[Path]) -> str:
         out += ["**Offline fakes: these numbers test the pipeline, not a model.**", ""]
     out += ["Pass rates with 95% intervals. They do not show that the Kyrgyz is good: only human ratings can.", ""]
     out += ["## Cases checked by a person", ""]
-    if runs[0]["reviewed"]["overall"]["cases"]:
+    checked = runs[0]["reviewed"]["overall"]["cases"]
+    if checked:
+        if checked < FEW_CASES:
+            out += [f"**Only {checked} cases: too few to rank the models.** The numbers can change a lot as more cases are checked.", ""]
         out += _tables(runs, "reviewed")
         pairs = list(combinations(folders, 2))
         if pairs:

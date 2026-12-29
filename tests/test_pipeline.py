@@ -10,7 +10,7 @@ from kyeval.checks import grade
 from kyeval.prompt import system_prompt, user_message
 from kyeval.providers import FAULTS, FakeFaulty, FakeGood, RequestFailed, config
 from kyeval.rating import SCALES, export, rating_report, read_sheet
-from kyeval.run import compare, estimate, read_lines, report, resume, run, score
+from kyeval.run import FEW_CASES, compare, estimate, read_lines, report, resume, run, score
 from kyeval.stats import paired_difference, weighted_kappa, wilson
 
 CASES = load()
@@ -174,6 +174,8 @@ class Runs(unittest.TestCase):
         text = report([self.dir / "a", self.dir / "b"])
         self.assertIn("not a model", text)
         self.assertIn("fake-faulty minus fake-good: -100 points", text)
+        checked = sum(c["review"]["status"] == "reviewed" for c in CASES)
+        self.assertEqual("too few to rank" in text, 0 < checked < FEW_CASES)
         if any(c["review"]["status"] != "reviewed" for c in CASES):
             self.assertLess(text.index("## Cases checked by a person"), text.index("## Drafts"))
 
