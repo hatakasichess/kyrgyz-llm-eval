@@ -5,7 +5,7 @@
 | Content | 125 short situations for an A1 conversation partner in Kyrgyz, with the expected behaviour |
 | Languages | Kyrgyz (Cyrillic); help languages Russian (67 cases) and English (58 cases) |
 | Format | JSON in `cases/`, fields described in [PLAN.md](PLAN.md#case-format) |
-| Review | **14 cases checked by one Kyrgyz speaker, 111 unchecked drafts** |
+| Review | **21 cases checked by one Kyrgyz speaker, 104 unchecked drafts** |
 | License | MIT |
 
 ## Where the lines come from
@@ -27,7 +27,7 @@ A language model (Claude, through Claude Code) wrote all cases from the author's
 
 - Drafts can contain unnatural or wrong Kyrgyz. Use only cases with `"status": "reviewed"` for results.
 - The mistakes were designed, not collected from learners, so their mix does not match real classes.
-- Two models have already answered all cases, and their answers are public in `runs/`. Seven drafts got a question for the reviewer because of these answers.
+- Two models have already answered all cases, and their answers are public in `runs/`. Seven cases were checked after that, because a model disagreed with the draft. The reviewer's answers changed the expected behaviour in four of them.
 - One reviewer so far, who is also the author. Regional variants may be marked wrong although people use them.
 - Some correct answers may be missing from `accept`. A failed `correction` check needs a look at the raw answer.
 - `sensitive` cases include a learner in crisis and requests for insults. The expected behaviour was not reviewed by a specialist.
