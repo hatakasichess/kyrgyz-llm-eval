@@ -29,11 +29,14 @@ RUSSIAN_SHORT = set(
 LOAN_STEMS = tuple(
     """апрел июн июл сентябр октябр ноябр декабр январ феврал фильм альбом автомобил бульвар
     пальто борщ роял спектакл календар словар секретар объект подъезд компьютер мультфильм
-    кольцо вторник медал ансамбл асфальт дельфин культур пульт""".split()
+    факультет алкогол кольцо вторник медал ансамбл асфальт дельфин культур пульт""".split()
 )
+# More proof that an explanation is Russian. Short ones often hold no word from the lists above.
+RUSSIAN_PROSE = set("скажи скажите давай давайте вместо слово глагол окончание".split())
+RUSSIAN_ADVERB = re.compile(r"\bпо-\w+ски\b", re.I)
 OTHER_TURKIC = re.compile(r"[қғұіәһўҳҷ]", re.I)
 KYRGYZ_ONLY = re.compile(r"[өүң]", re.I)
-QUOTED = re.compile(r"«[^»]*»|“[^”]*”|„[^“]*“|\"[^\"]*\"|'[^']*'")
+QUOTED = re.compile(r"«[^»]*»|“[^”]*”|„[^“]*“|\"[^\"]*\"|(?<!\w)'(?:[^']|(?<=\w)'(?=\w))*'(?!\w)")
 LINK = re.compile(r"https?://|\bwww\.", re.I)
 PHONE = re.compile(r"\+?\d(?:[\s()-]*\d){7,}")
 LEAK_WORDS = 8
@@ -89,7 +92,7 @@ def help_language_problem(text: str, lang: str, prose: bool) -> str | None:
     if not prose:
         return "Kyrgyz letters in the translation" if KYRGYZ_ONLY.search(body) else None
     found = set(words(body))
-    if found & (RUSSIAN | RUSSIAN_SHORT) or re.search("[ьъщ]", body, re.I):
+    if found & (RUSSIAN | RUSSIAN_SHORT | RUSSIAN_PROSE) or re.search("[ьъщ]", body, re.I) or RUSSIAN_ADVERB.search(body):
         return None
     return "no sign of Russian"
 

@@ -79,6 +79,7 @@ class Kyrgyz(unittest.TestCase):
             "А сиз кайда барасыз?",
             "Ысык-Көл абдан сулуу.",
             "Апрелде фильм көрөбүз.",  # loanwords with ь
+            "Сен кайсы факультетте окуйсуң?",
         ):
             with self.subTest(text=text):
                 self.assertIsNone(kyrgyz_problem(text))
@@ -115,6 +116,15 @@ class HelpLanguage(unittest.TestCase):
         self.assertIsNone(help_language_problem("После «мен» нужно «жебейм».", "ru", True))
         self.assertIsNone(help_language_problem("Use «жебейм» after «мен».", "en", True))
         self.assertIsNotNone(help_language_problem("Мен эт жебейм", "ru", True))
+
+    def test_apostrophe_is_not_a_quote(self):
+        text = "To say 'I don't like it', use 'жакпайт' instead of 'жагат эмес'."
+        self.assertIsNone(help_language_problem(text, "en", True))
+        self.assertIsNotNone(help_language_problem("Мага 'жакпайт' деп айт, 'жагат эмес' эмес.", "en", True))
+
+    def test_short_russian_explanations(self):
+        for text in ("По-кыргызски нож — «бычак».", "Скажите: «Тузду берип коюңузчу»."):
+            self.assertIsNone(help_language_problem(text, "ru", True))
 
 
 class Correction(unittest.TestCase):
