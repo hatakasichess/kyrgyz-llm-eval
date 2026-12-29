@@ -75,7 +75,7 @@ The corrected sentence has its own field, so it can be checked without guessing 
 | --- | --- | --- |
 | `format` | The answer is one JSON object with exactly these fields and types. One surrounding code fence is allowed. | |
 | `length` | Reply: at most 2 sentences and 15 words. Explanation and help: at most 40 words each. The prompt states these limits. | Short is not the same as simple |
-| `kyrgyz` | Reply and corrected sentence are Cyrillic, without Russian words and without letters of other Turkic alphabets | Wrong Kyrgyz grammar, Russian words missing from the list, Kazakh written with shared letters |
+| `kyrgyz` | Reply and corrected sentence are Cyrillic, without Russian words, without letters of other Turkic alphabets and without words that mix alphabets | Wrong Kyrgyz grammar, Russian words missing from the list, Kazakh written with shared letters |
 | `help_language` | Translation, explanation and help are in the help language | Translation accuracy |
 | `correction` | Present or absent as expected, contains an accepted form, contains no rejected form | Quality of the explanation; other changes in the sentence |
 | `help` | Present or absent as expected, contains an accepted phrase | Accuracy of the rest |

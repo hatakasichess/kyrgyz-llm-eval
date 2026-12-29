@@ -66,6 +66,10 @@ def kyrgyz_problem(text: str) -> str | None:
         return f"Latin text: {latin[0]}"
     if OTHER_TURKIC.search(text):
         return f"letter of another alphabet: {OTHER_TURKIC.search(text)[0]}"
+    # One Latin or Greek letter inside a Cyrillic word looks right on the screen, but it is not.
+    for part in re.findall(r"[^\W\d_]+", text):
+        if re.search(r"[\u0400-\u04ff]", part) and re.search(r"[^\u0400-\u04ff]", part):
+            return f"mixed alphabets in one word: {part}"
     tokens = words(text)
     for w in tokens:
         if w in RUSSIAN or (re.search("[ьъщ]", w) and not w.startswith(LOAN_STEMS)):

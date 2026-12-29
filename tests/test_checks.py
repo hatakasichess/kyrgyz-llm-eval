@@ -84,6 +84,11 @@ class Kyrgyz(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIsNone(kyrgyz_problem(text))
 
+    def test_foreign_letter_inside_a_word(self):
+        for word in ("Баlаңыз", "Акτος", "С\u0649\u0632гө"):  # Latin, Greek, Arabic
+            with self.subTest(word=word):
+                self.assertIn("mixed alphabets", kyrgyz_problem(f"{word} барбы?"))
+
     def test_other_languages(self):
         for text in (
             "Хорошо, рахмат!",  # one Russian word is enough
