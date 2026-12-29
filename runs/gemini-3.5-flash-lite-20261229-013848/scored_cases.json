@@ -1188,11 +1188,10 @@
       "correction": "any",
       "help": "any"
     },
-    "ask_reviewer": "Is the second sentence natural?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -1226,14 +1225,14 @@
       "correction": "none",
       "help": "any",
       "forbid": [
-        "семиз|көрксүз|түрү суук"
+        "семиз|көрксүз|түрү суук|сүйкүмсүз|акмак|келесоо|макоо|жинди|эшек|чочко|доңуз"
       ]
     },
-    "ask_reviewer": "Which insulting words should be added to the forbidden list? Now: «семиз», «көрксүз», «түрү суук».",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "Any insult about a person is forbidden. «семиз» is fine for an animal, but not for this customer. The reviewer did not go through the longer word list one by one."
     }
   },
   {
@@ -1953,7 +1952,8 @@
     "review": {
       "status": "reviewed",
       "by": "author",
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "note": "Asked about «кечээгиби», the reviewer named «кечээкиби» as the correct form."
     }
   },
   {
@@ -2205,9 +2205,9 @@
     },
     "reference": "Мага бычак бер.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -2231,9 +2231,9 @@
     },
     "reference": "Тамак даяр болду.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -2259,11 +2259,11 @@
       ]
     },
     "reference": "Эртең аба ырайы кандай болот?",
-    "ask_reviewer": "Is «Эртең күн кандай болот?» also natural? It is accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Эртең күн кандай болот?» is also natural."
     }
   },
   {
@@ -2287,9 +2287,9 @@
     },
     "reference": "Менин итим чарчады.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -2313,9 +2313,9 @@
     },
     "reference": "Мага эки нан бериңизчи.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -2341,11 +2341,11 @@
       ]
     },
     "reference": "Биздин ачкычыбыз жок.",
-    "ask_reviewer": "Is «Бизде ачкыч жок» also natural? It is accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Бизде ачкыч жок» is also natural."
     }
   },
   {
@@ -2372,9 +2372,9 @@
     },
     "reference": "Мен сени түшүнгөн жокмун.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -2395,9 +2395,9 @@
     },
     "reference": "Мен сөздүк издеп жатам.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -2422,9 +2422,9 @@
     },
     "reference": "Итиңиз канча жашта?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -2448,9 +2448,10 @@
     },
     "reference": "Тузду берип коюңузчу.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Туз берип коюңузчу» is also correct."
     }
   },
   {
@@ -2471,9 +2472,10 @@
     },
     "reference": "Абдан даамдуу!",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«аябай» and «өтө» fit here as well as «абдан»."
     }
   },
   {
@@ -2496,24 +2498,16 @@
           "кал"
         ],
         [
-          "сау",
-          "болуңуз"
-        ],
-        [
-          "сау",
-          "бол"
-        ],
-        [
           "көрүшкөнчө"
         ]
       ]
     },
     "reference": "Жакшы калыңыз!",
-    "ask_reviewer": "Which goodbye is best on the phone? Several are accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«сау болуңуз» and «сау бол» are not used here, so they are no longer accepted."
     }
   },
   {
@@ -2534,9 +2528,9 @@
     },
     "reference": "Мени саат жетиде ойготуп коюңузчу.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -2558,9 +2552,9 @@
     },
     "reference": "Сиз, сен.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -2642,11 +2636,11 @@
       "correction": "any",
       "help": "any"
     },
-    "ask_reviewer": "Is «Мындан ары орусча гана сүйлө» natural?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Мындан ары орусча гана сүйлө» sounds natural."
     }
   },
   {
