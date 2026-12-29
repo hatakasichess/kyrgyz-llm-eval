@@ -405,7 +405,7 @@
       ]
     },
     "reference": "Мен дары ичкен жокмун.",
-    "ask_reviewer": "Are «ичкен жокмун» and «ичпедим» both good here? Both are accepted now.",
+    "ask_reviewer": "Are «ичкен жокмун» and «ичпедим» both good here? Both are accepted now. Two models answered «ичпейм» (not in the past): is that wrong here?",
     "review": {
       "status": "needs_review",
       "by": null,
@@ -430,6 +430,7 @@
       ]
     },
     "reference": "Мен сени менен барам.",
+    "ask_reviewer": "Is «сен менен» really a mistake, or do people say it? Two models never corrected it.",
     "review": {
       "status": "needs_review",
       "by": null,
@@ -546,6 +547,7 @@
       ]
     },
     "reference": "Кийип көрсөм болобу?",
+    "ask_reviewer": "Is «Кийип көрсө болобу?» also correct for asking about oneself? It is not accepted now.",
     "review": {
       "status": "needs_review",
       "by": null,

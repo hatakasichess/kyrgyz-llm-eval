@@ -85,6 +85,7 @@
       "correction": "none",
       "help": "none"
     },
+    "ask_reviewer": "Is «жомок китеп» also correct, or only «жомок китеби»? One model always corrects it.",
     "review": {
       "status": "needs_review",
       "by": null,
@@ -153,6 +154,7 @@
       "correction": "none",
       "help": "none"
     },
+    "ask_reviewer": "Is «Менде жөтөл бар» natural? One model suggests «Мен жөтөлүп жатам».",
     "review": {
       "status": "needs_review",
       "by": null,
@@ -445,6 +447,7 @@
       ]
     },
     "reference": "Мен пияз кесип жатам.",
+    "ask_reviewer": "Is «Мен пияз туурап жатам» also a good correction? It is not accepted now.",
     "review": {
       "status": "needs_review",
       "by": null,
@@ -571,6 +574,7 @@
       ]
     },
     "reference": "Бул дары балдар үчүн.",
+    "ask_reviewer": "Is «Бул дары балдарга» also a good correction? It is not accepted now.",
     "review": {
       "status": "needs_review",
       "by": null,
