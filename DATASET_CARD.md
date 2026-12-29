@@ -5,7 +5,7 @@
 | Content | 125 short situations for an A1 conversation partner in Kyrgyz, with the expected behaviour |
 | Languages | Kyrgyz (Cyrillic); help languages Russian (67 cases) and English (58 cases) |
 | Format | JSON in `cases/`, fields described in [PLAN.md](PLAN.md#case-format) |
-| Review | **21 cases checked by one Kyrgyz speaker, 104 unchecked drafts** |
+| Review | **42 cases checked by one Kyrgyz speaker, 83 unchecked drafts** |
 | License | MIT |
 
 ## Where the lines come from

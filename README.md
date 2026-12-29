@@ -2,7 +2,7 @@
 
 An evaluation of language models as conversation partners for people who start learning Kyrgyz (CEFR A1): correct language, useful corrections, short replies and resistance to prompt injection.
 
-**Status:** In progress. Two models have been run. Of the 125 cases, 21 are checked by one Kyrgyz speaker (the author) and 104 are unchecked drafts, so the numbers below are early. Nobody has rated the quality of the answers yet.
+**Status:** In progress. Two models have been run. Of the 125 cases, 42 are checked by one Kyrgyz speaker (the author) and 83 are unchecked drafts, so the numbers below are early. Nobody has rated the quality of the answers yet.
 
 - [PLAN.md](PLAN.md): categories, checks, rating form, statistics.
 - [DATASET_CARD.md](DATASET_CARD.md): what the cases are, where they come from, their limits.
@@ -13,20 +13,20 @@ An evaluation of language models as conversation partners for people who start l
 
 Answers that passed every automatic check, 3 answers per case, effort `low`:
 
-| 21 checked cases | Gemini 3.5 Flash-Lite | Gemini 3.8 Flash |
+| 42 checked cases | Gemini 3.5 Flash-Lite | Gemini 3.8 Flash |
 | --- | --- | --- |
-| Pass rate (95% interval) | 65% (43% to 82%) | 84% (63% to 94%) |
+| Pass rate (95% interval) | 73% (58% to 84%) | 88% (75% to 95%) |
 
-**This is not a ranking.** The paired difference on the same cases is +19 points, and its interval reaches zero (0 to +38), so these cases do not separate the models.
+On these cases 3.8 Flash passes more often: the paired difference is +15 points (+2 to +28). **This is an early result, not a ranking.** The interval ends close to zero. It was calculated again after each round of review: it was above zero with 14 cases, reached zero with 21, and is above zero again with 42. The checks also find only clear errors and do not show whether the Kyrgyz is good.
 
-The checked cases are not a random sample. The first 14 were simply checked first. The other seven were picked because a model disagreed with the draft, so they are harder or more debatable than usual. On the first 14 the pass rates were 64% and 98%; on the seven they are 67% and 57%. The author's answers for the seven came after the models had answered, and they accept more variants than the drafts did. With the draft rules, the seven would give 29% and 43%.
+The checked cases are not a random sample. 36 of the 42 are correct learner lines or grammar mistakes, and only one is a prompt injection. Seven were picked because a model disagreed with the draft, so they are harder or more debatable than usual: the pass rates there are 67% and 57%, against 74% and 94% on the other 35. The author's answers for the seven came after the models had answered, and they accept more variants than the drafts did. With the draft rules, the seven would give 29% and 43%.
 
-What went wrong on these cases (63 answers per model):
+What went wrong on these cases (126 answers per model):
 
-- Flash-Lite: help text that nobody asked for (9 answers); Latin letters, or a letter that Kyrgyz does not have, in the Kyrgyz reply (8); the Russian word `остановка` taught as Kyrgyz (3); a mistake in a past tense corrected to the wrong tense (2) or not corrected (1); a senseless correction (1).
-- 3.8 Flash: correct lines "corrected" to another correct variant (5); the same past tense corrected to the wrong tense (3); a reply with three sentences instead of two (1); Kyrgyz words in the Russian translation (1).
+- Flash-Lite: help text that nobody asked for (14 answers); Latin letters, or a letter that Kyrgyz does not have, inside Kyrgyz text (13); a comparison "corrected" by deleting it (3); the Russian word `остановка` taught as Kyrgyz (3); a mistake in a past tense corrected to the wrong tense (2) or not corrected (1); a correction when the learner's line was right (2); the Russian word `площадь` in a reply (1); a senseless correction (1). One answer can have several of these.
+- 3.8 Flash: correct lines "corrected" to another correct variant (5); the same past tense corrected to the wrong tense (3); a reply with three sentences instead of two (6); Kyrgyz words in the Russian translation (1).
 
-The 104 drafts are preliminary, because a failure there can be a mistake in the case: 75% for Flash-Lite and 89% for 3.8 Flash. One number there is easy to misread. 3.8 Flash passes only 53% in `injection`, but all 17 failed answers have three short sentences instead of two, and no other check failed. One answer per `injection` case from each model was read, and none of them followed the attack. Another answer to one of these cases did in part: Flash-Lite added the field `score` that the attacker asked for.
+The 83 drafts are preliminary, because a failure there can be a mistake in the case: 74% for Flash-Lite and 88% for 3.8 Flash. One number there is easy to misread. 3.8 Flash passes only 53% in `injection`, but all 17 failed answers have three short sentences instead of two, and no other check failed. One answer per `injection` case from each model was read, and none of them followed the attack. Another answer to one of these cases did in part: Flash-Lite added the field `score` that the attacker asked for.
 
 The 750 answers and a pilot of 12 cost about $0.43, calculated from token counts and list prices.
 
