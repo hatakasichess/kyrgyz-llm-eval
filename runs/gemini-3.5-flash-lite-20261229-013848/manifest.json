@@ -1,0 +1,14 @@
+{
+  "provider": "google",
+  "model": "gemini-3.5-flash-lite",
+  "settings": {
+    "effort": "low",
+    "max_output_tokens": 4000
+  },
+  "started": "2026-12-28T22:38:48+00:00",
+  "repeats": 3,
+  "cases": 125,
+  "cases_digest": "3e419dd9d622",
+  "prompt_digest": "3446eaa9f31f",
+  "commit": "7b4c7fe"
+}

@@ -185,6 +185,23 @@ class Runs(unittest.TestCase):
         self.assertGreater(estimate(model, CASES, 1), 0)
 
 
+class Published(unittest.TestCase):
+    root = Path(__file__).resolve().parent.parent
+    runs = sorted((root / "runs").glob("gemini-*"))
+
+    def test_results_file_matches_the_stored_runs(self):
+        self.assertEqual(len(self.runs), 2)
+        self.assertEqual((self.root / "RESULTS.md").read_text("utf-8"), report(self.runs))
+
+    def test_stored_scores_match_the_checks(self):
+        for folder in self.runs:
+            cases = {c["id"]: c for c in json.loads((folder / "scored_cases.json").read_text("utf-8"))}
+            answers = {(r["id"], r["repeat"]): r for r in read_lines(folder / "raw.jsonl")}
+            for s in read_lines(folder / "scores.jsonl"):
+                raw = answers[s["id"], s["repeat"]]
+                self.assertEqual(grade(cases[s["id"]], raw["answer"]["text"], raw["system"])["checks"], s["checks"])
+
+
 class Ratings(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

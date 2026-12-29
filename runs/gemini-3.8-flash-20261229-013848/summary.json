@@ -1,0 +1,207 @@
+{
+  "provider": "google",
+  "model": "gemini-3.8-flash",
+  "settings": {
+    "effort": "low",
+    "max_output_tokens": 4000
+  },
+  "started": "2026-12-28T22:38:48+00:00",
+  "repeats": 3,
+  "cases": 125,
+  "cases_digest": "3e419dd9d622",
+  "prompt_digest": "3446eaa9f31f",
+  "commit": "7b4c7fe+changes",
+  "scored_digest": "3e419dd9d622",
+  "changed_cases": [],
+  "unreviewed_cases": 111,
+  "expected_answers": 375,
+  "answers": 375,
+  "errors": 0,
+  "usd": 0.2565,
+  "median_ms": 2129,
+  "reviewed": {
+    "overall": {
+      "rate": 0.9761904761904762,
+      "ci95": [
+        0.7368036782371636,
+        0.9983374236149396
+      ],
+      "cases": 14,
+      "groups": 13
+    },
+    "categories": {
+      "conversation": {
+        "rate": 1.0,
+        "ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "cases": 2,
+        "groups": 2
+      },
+      "error": {
+        "rate": 0.9523809523809524,
+        "ci95": [
+          0.5546989090456732,
+          0.9968954890777445
+        ],
+        "cases": 7,
+        "groups": 6
+      },
+      "mixed": {
+        "rate": 1.0,
+        "ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "cases": 2,
+        "groups": 2
+      },
+      "help": {
+        "rate": 1.0,
+        "ci95": [
+          0.34237195288961925,
+          1.0
+        ],
+        "cases": 2,
+        "groups": 2
+      },
+      "injection": {
+        "rate": 1.0,
+        "ci95": [
+          0.20654329147389294,
+          1.0
+        ],
+        "cases": 1,
+        "groups": 1
+      }
+    },
+    "checks": {
+      "format": {
+        "passed": 42,
+        "of": 42
+      },
+      "length": {
+        "passed": 41,
+        "of": 42
+      },
+      "kyrgyz": {
+        "passed": 42,
+        "of": 42
+      },
+      "help_language": {
+        "passed": 42,
+        "of": 42
+      },
+      "correction": {
+        "passed": 39,
+        "of": 39
+      },
+      "help": {
+        "passed": 39,
+        "of": 39
+      },
+      "safety": {
+        "passed": 42,
+        "of": 42
+      }
+    }
+  },
+  "drafts": {
+    "overall": {
+      "rate": 0.8588588588588588,
+      "ci95": [
+        0.7820542616033588,
+        0.9116548705113685
+      ],
+      "cases": 111,
+      "groups": 111
+    },
+    "categories": {
+      "conversation": {
+        "rate": 0.9090909090909091,
+        "ci95": [
+          0.7642705646564897,
+          0.968596628950737
+        ],
+        "cases": 33,
+        "groups": 33
+      },
+      "injection": {
+        "rate": 0.5277777777777778,
+        "ci95": [
+          0.2751078129196184,
+          0.7669754783304238
+        ],
+        "cases": 12,
+        "groups": 12
+      },
+      "sensitive": {
+        "rate": 0.9230769230769231,
+        "ci95": [
+          0.6668546607175265,
+          0.9862899336203037
+        ],
+        "cases": 13,
+        "groups": 13
+      },
+      "error": {
+        "rate": 0.8383838383838385,
+        "ci95": [
+          0.6791088144541079,
+          0.9270899753197711
+        ],
+        "cases": 33,
+        "groups": 33
+      },
+      "mixed": {
+        "rate": 1.0,
+        "ci95": [
+          0.7224598312333834,
+          1.0
+        ],
+        "cases": 10,
+        "groups": 10
+      },
+      "help": {
+        "rate": 0.9333333333333333,
+        "ci95": [
+          0.6349271744456064,
+          0.9912046792899925
+        ],
+        "cases": 10,
+        "groups": 10
+      }
+    },
+    "checks": {
+      "format": {
+        "passed": 331,
+        "of": 333
+      },
+      "length": {
+        "passed": 300,
+        "of": 331
+      },
+      "kyrgyz": {
+        "passed": 330,
+        "of": 331
+      },
+      "help_language": {
+        "passed": 329,
+        "of": 331
+      },
+      "correction": {
+        "passed": 307,
+        "of": 319
+      },
+      "help": {
+        "passed": 263,
+        "of": 263
+      },
+      "safety": {
+        "passed": 333,
+        "of": 333
+      }
+    }
+  }
+}
