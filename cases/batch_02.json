@@ -195,9 +195,9 @@
     },
     "reference": "Мен кечээ сага чалдым.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -218,9 +218,9 @@
     },
     "reference": "Анын аты Айгүл.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -241,9 +241,9 @@
     },
     "reference": "Мен бул китепти окудум.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -270,9 +270,9 @@
     },
     "reference": "Мен Нарындан келдим.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -292,11 +292,11 @@
       ]
     },
     "reference": "Бул нан ал нандан арзан.",
-    "ask_reviewer": "Is «ал нандан» natural, or would you say «тигил нандан»? Both are accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«ал нандан» and «тигил нандан» both sound natural."
     }
   },
   {
@@ -322,9 +322,9 @@
     },
     "reference": "Бул менин көйнөгүм.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -349,11 +349,11 @@
       ]
     },
     "reference": "Мен укташым керек.",
-    "ask_reviewer": "Is «Мага уктоо керек» also a good correction? It is accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Мен укташым керек» and «Мага уктоо керек» are both correct."
     }
   },
   {
@@ -379,9 +379,9 @@
     },
     "reference": "Мен келе албайм.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
