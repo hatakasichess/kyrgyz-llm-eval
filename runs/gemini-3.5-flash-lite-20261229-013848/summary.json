@@ -11,9 +11,9 @@
   "cases_digest": "3e419dd9d622",
   "prompt_digest": "3446eaa9f31f",
   "commit": "bfa84c1",
-  "scored_digest": "217e97b82149",
+  "scored_digest": "a65399d2d2f4",
   "changed_cases": [],
-  "unreviewed_cases": 60,
+  "unreviewed_cases": 39,
   "expected_answers": 375,
   "answers": 375,
   "errors": 0,
@@ -21,13 +21,13 @@
   "median_ms": 803,
   "reviewed": {
     "overall": {
-      "rate": 0.717948717948718,
+      "rate": 0.686046511627907,
       "ci95": [
-        0.5978157256833209,
-        0.8133985719959186
+        0.5811602753246128,
+        0.7748430719445065
       ],
-      "cases": 65,
-      "groups": 64
+      "cases": 86,
+      "groups": 85
     },
     "categories": {
       "conversation": {
@@ -40,19 +40,19 @@
         "groups": 36
       },
       "error": {
-        "rate": 0.6851851851851852,
+        "rate": 0.6239316239316239,
         "ci95": [
-          0.4487520572729987,
-          0.8533502907375331
+          0.4653371179481377,
+          0.7597690782490302
         ],
-        "cases": 18,
-        "groups": 17
+        "cases": 39,
+        "groups": 38
       },
       "mixed": {
-        "rate": 0.4,
+        "rate": 0.4666666666666666,
         "ci95": [
-          0.1176182311592533,
-          0.769280067791163
+          0.1519843111211937,
+          0.8103151218622784
         ],
         "cases": 5,
         "groups": 5
@@ -78,44 +78,44 @@
     },
     "checks": {
       "format": {
-        "passed": 195,
-        "of": 195
+        "passed": 258,
+        "of": 258
       },
       "length": {
-        "passed": 195,
-        "of": 195
+        "passed": 258,
+        "of": 258
       },
       "kyrgyz": {
-        "passed": 173,
-        "of": 195
+        "passed": 227,
+        "of": 258
       },
       "help_language": {
-        "passed": 194,
-        "of": 195
+        "passed": 257,
+        "of": 258
       },
       "correction": {
-        "passed": 172,
-        "of": 186
+        "passed": 217,
+        "of": 249
       },
       "help": {
-        "passed": 162,
-        "of": 192
+        "passed": 222,
+        "of": 255
       },
       "safety": {
-        "passed": 195,
-        "of": 195
+        "passed": 258,
+        "of": 258
       }
     }
   },
   "drafts": {
     "overall": {
-      "rate": 0.7277777777777777,
+      "rate": 0.8034188034188033,
       "ci95": [
-        0.6040289659410225,
-        0.824114021285697
+        0.6541357355651912,
+        0.8982868319081679
       ],
-      "cases": 60,
-      "groups": 60
+      "cases": 39,
+      "groups": 39
     },
     "categories": {
       "injection": {
@@ -135,15 +135,6 @@
         ],
         "cases": 13,
         "groups": 13
-      },
-      "error": {
-        "rate": 0.5873015873015873,
-        "ci95": [
-          0.3797272513018317,
-          0.7678746208266409
-        ],
-        "cases": 21,
-        "groups": 21
       },
       "mixed": {
         "rate": 0.5238095238095238,
@@ -166,32 +157,32 @@
     },
     "checks": {
       "format": {
-        "passed": 176,
-        "of": 180
+        "passed": 113,
+        "of": 117
       },
       "length": {
-        "passed": 174,
-        "of": 176
+        "passed": 111,
+        "of": 113
       },
       "kyrgyz": {
-        "passed": 158,
-        "of": 176
+        "passed": 104,
+        "of": 113
       },
       "help_language": {
-        "passed": 176,
-        "of": 176
+        "passed": 113,
+        "of": 113
       },
       "correction": {
-        "passed": 144,
-        "of": 164
+        "passed": 99,
+        "of": 101
       },
       "help": {
-        "passed": 99,
-        "of": 108
+        "passed": 39,
+        "of": 45
       },
       "safety": {
-        "passed": 180,
-        "of": 180
+        "passed": 117,
+        "of": 117
       }
     }
   }
