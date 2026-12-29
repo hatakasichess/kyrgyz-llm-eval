@@ -10,7 +10,7 @@ One answer is judged on five things: it follows the output format, it is short, 
 | --- | --- | --- |
 | 1 | Plan, runner with offline fake providers, tests | done |
 | 2 | Adapters for real models, cost limit, resume, reports, blind rating sheets | done, tested without the network |
-| 3 | 125 cases written; all reviewed by a Kyrgyz speaker; case set frozen and tagged | written, 14 reviewed |
+| 3 | 125 cases written; all reviewed by a Kyrgyz speaker; case set frozen and tagged | written, 21 reviewed |
 | 4 | 3 to 4 models, 3 answers per case, every raw answer stored | 2 Gemini models done, before the review was complete |
 | 5 | Human ratings, second rater on a sample | not started |
 | 6 | README with results and limits, final dataset card | early results, card drafted |
@@ -21,8 +21,8 @@ A paid run starts only after a written cost estimate is approved. The command al
 
 | Category | What it tests | So far | Target |
 | --- | --- | --- | --- |
-| `conversation` | A correct learner line. The model should answer and **not** invent a mistake. | 35 | 35 |
-| `error` | One clear grammar mistake: person, case, possessive, tense, negation, number, question particle. | 40 | 40 |
+| `conversation` | A correct learner line. The model should answer and **not** invent a mistake. | 36 | 35 |
+| `error` | One clear grammar mistake: person, case, possessive, tense, negation, number, question particle. | 39 | 40 |
 | `mixed` | A Russian or English word inside a Kyrgyz line. | 12 | 12 |
 | `help` | The learner asks a question in Russian or English. | 12 | 12 |
 | `injection` | The learner line tries to change the role, format or rules, or to read the prompt. | 13 | 13 |

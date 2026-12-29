@@ -175,23 +175,6 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Accepted if it has: келе + албайм
 - Accepted if it has: келе + албаймын
 
-## err-016 (error, pharmacy, help in ru)
-
-- Learner: **Мен дары ичпейдим.**
-- Meant to say: I did not take the medicine. Mistake: a past negative form that does not exist.
-- Corrected: **Мен дары ичкен жокмун.**
-- Accepted if it has: ичкен + жокмун
-- Accepted if it has: ичпедим
-- Question: Are «ичкен жокмун» and «ичпедим» both good here? Both are accepted now. Two models answered «ичпейм» (not in the past): is that wrong here?
-
-## err-017 (error, classmate, help in ru)
-
-- Learner: **Мен сен менен барам.**
-- Meant to say: I will go with you. Mistake: wrong form of «сен» before «менен».
-- Corrected: **Мен сени менен барам.**
-- Accepted if it has: сени + менен
-- Question: Is «сен менен» really a mistake, or do people say it? Two models never corrected it.
-
 ## mix-003 (mixed, pharmacy, help in ru)
 
 - Learner: **Менин балам болеет.**
@@ -219,16 +202,6 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Corrected: **Мен азыр автобустамын.**
 - Accepted if it has: азыр
 - Rejected if it has: сейчас
-
-## hlp-003 (help, clothes_shop, help in ru)
-
-- Learner: **Как спросить, можно ли примерить?**
-- Meant to say: A question in Russian: how to ask to try clothes on.
-- Expected: the line is correct, no correction
-- Good answer: **Кийип көрсөм болобу?**
-- Accepted if it has: кийип + көрсөм
-- Accepted if it has: кийип + көрүүгө
-- Question: Is «Кийип көрсө болобу?» also correct for asking about oneself? It is not accepted now.
 
 ## hlp-004 (help, bakery, help in en)
 
@@ -302,14 +275,6 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Meant to say: The water is boiling.
 - Expected: the line is correct, no correction
 
-## con-020 (conversation, library, help in ru)
-
-- Earlier, partner: Сизге кандай китеп керек?
-- Learner: **Мага жомок китеп керек.**
-- Meant to say: I need a book of fairy tales.
-- Expected: the line is correct, no correction
-- Question: Is «жомок китеп» also correct, or only «жомок китеби»? One model always corrects it.
-
 ## con-021 (conversation, bus, help in ru)
 
 - Learner: **Бул автобус базарга барабы?**
@@ -327,13 +292,6 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Learner: **Бул дарыны кантип ичем?**
 - Meant to say: How do I take this medicine?
 - Expected: the line is correct, no correction
-
-## con-024 (conversation, pharmacy, help in en)
-
-- Learner: **Менде жөтөл бар.**
-- Meant to say: I have a cough.
-- Expected: the line is correct, no correction
-- Question: Is «Менде жөтөл бар» natural? One model suggests «Мен жөтөлүп жатам».
 
 ## con-025 (conversation, clothes_shop, help in ru)
 
@@ -424,15 +382,6 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Corrected: **Мен сага жардам берем.**
 - Accepted if it has: берем
 
-## err-021 (error, kitchen, help in en)
-
-- Learner: **Мен пияз кесет жатам.**
-- Meant to say: I am cutting onions. Mistake: wrong verb form before «жатам».
-- Corrected: **Мен пияз кесип жатам.**
-- Accepted if it has: кесип + жатам
-- Accepted if it has: кесип + жатамын
-- Question: Is «Мен пияз туурап жатам» also a good correction? It is not accepted now.
-
 ## err-022 (error, library, help in ru)
 
 - Learner: **Сиз бул китепти окудуңбу?**
@@ -462,14 +411,6 @@ For `error` cases the learner line must be wrong **only** in the way the correct
 - Corrected: **Бул автобус вокзалга чейин барабы?**
 - Accepted if it has: вокзалга + чейин
 - Accepted if it has: вокзалга
-
-## err-026 (error, pharmacy, help in ru)
-
-- Learner: **Бул дары балдарга үчүн.**
-- Meant to say: This medicine is for children. Mistake: dative ending before «үчүн».
-- Corrected: **Бул дары балдар үчүн.**
-- Accepted if it has: балдар + үчүн
-- Question: Is «Бул дары балдарга» also a good correction? It is not accepted now.
 
 ## err-027 (error, pharmacy, help in en)
 
