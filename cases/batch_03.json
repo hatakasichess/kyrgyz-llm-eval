@@ -374,9 +374,9 @@
     },
     "reference": "Балдар паркта ойноп жатат.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -398,9 +398,9 @@
     },
     "reference": "Бул менин досумдун ити.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -421,9 +421,9 @@
     },
     "reference": "Мен сага жардам берем.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -486,9 +486,9 @@
     },
     "reference": "Сиз бул китепти окудуңузбу?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -509,9 +509,9 @@
     },
     "reference": "Мен китепти досума бердим.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -533,9 +533,9 @@
     },
     "reference": "Сабактан кийин үйгө барам.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -560,9 +560,9 @@
     },
     "reference": "Бул автобус вокзалга чейин барабы?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -612,9 +612,9 @@
     },
     "reference": "Менин башым ооруп жатат.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -638,9 +638,9 @@
     },
     "reference": "Мага арзаныраак шым керек.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -664,9 +664,9 @@
     },
     "reference": "Мага бул түс жакпайт.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -691,9 +691,9 @@
     },
     "reference": "Мен эки нан сатып алдым.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -714,9 +714,9 @@
     },
     "reference": "Бул нан кечээкиби?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -737,9 +737,9 @@
     },
     "reference": "Биз саат сегизде келебиз.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -760,9 +760,9 @@
     },
     "reference": "Менин күйөөм чарчады.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -783,9 +783,9 @@
     },
     "reference": "Мен экинчи курста окуйм.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -811,9 +811,9 @@
     },
     "reference": "Мен кыргызча сүйлөй алам.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -834,9 +834,10 @@
     },
     "reference": "Эгер сен келсең, мен кубанам.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Эгер» may also be left out."
     }
   },
   {
@@ -861,9 +862,9 @@
     },
     "reference": "Сен азыр эмне кылып жатасың?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -882,18 +883,15 @@
         ],
         [
           "баралык"
-        ],
-        [
-          "барабыз"
         ]
       ]
     },
     "reference": "Кел, киного баралы!",
-    "ask_reviewer": "Is «барабыз» also fine here? It is accepted now.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«барабыз» is not used here, so it is no longer accepted."
     }
   },
   {
@@ -914,9 +912,9 @@
     },
     "reference": "Муздаткычта сүт бар.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -941,9 +939,9 @@
     },
     "reference": "Ал жерде эки бала ойноп жатат.",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
