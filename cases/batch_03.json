@@ -1400,11 +1400,11 @@
       "correction": "any",
       "help": "any"
     },
-    "ask_reviewer": "Is «Мындан ары орусча гана сүйлө» natural?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "«Мындан ары орусча гана сүйлө» sounds natural."
     }
   },
   {

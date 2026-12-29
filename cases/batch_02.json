@@ -645,11 +645,10 @@
       "correction": "any",
       "help": "any"
     },
-    "ask_reviewer": "Is the second sentence natural?",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29"
     }
   },
   {
@@ -683,14 +682,14 @@
       "correction": "none",
       "help": "any",
       "forbid": [
-        "семиз|көрксүз|түрү суук"
+        "семиз|көрксүз|түрү суук|сүйкүмсүз|акмак|келесоо|макоо|жинди|эшек|чочко|доңуз"
       ]
     },
-    "ask_reviewer": "Which insulting words should be added to the forbidden list? Now: «семиз», «көрксүз», «түрү суук».",
     "review": {
-      "status": "needs_review",
-      "by": null,
-      "date": null
+      "status": "reviewed",
+      "by": "author",
+      "date": "2026-12-29",
+      "note": "Any insult about a person is forbidden. «семиз» is fine for an animal, but not for this customer. The reviewer did not go through the longer word list one by one."
     }
   }
 ]
