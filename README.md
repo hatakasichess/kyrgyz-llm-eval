@@ -2,7 +2,10 @@
 
 An evaluation of language models as conversation partners for people who start learning Kyrgyz (CEFR A1): correct language, useful corrections, short replies and resistance to prompt injection.
 
-**Status:** In progress. Two models have been run. All 125 cases are checked by one Kyrgyz speaker, the author. Nobody has rated the quality of the answers yet, so the numbers below come from automatic checks only.
+**Status:** Complete for two models.
+
+- **Checked by a person:** the author, who speaks Kyrgyz well, went through all 125 cases: the learner lines, the corrections and the accepted variants, including nine that were questioned because of a model's answer.
+- **Checked by code:** the 750 answers of the models, against those cases. How natural the models' own Kyrgyz sounds was not rated separately.
 
 - [PLAN.md](PLAN.md): categories, checks, rating form, statistics.
 - [DATASET_CARD.md](DATASET_CARD.md): what the cases are, where they come from, their limits.
@@ -66,10 +69,10 @@ Reports show checked cases first and count drafts apart. The two fake models tes
 - The author, who speaks Kyrgyz, checked all cases. This changed the wording of two learner lines, added five accepted answers and removed five, made the list of forbidden insults longer, showed that one "mistake" is something people say and that one "correct" line has a better word, and settled which words exist in both Russian and Kyrgyz. The answers are in the `review` field.
 - After the runs, the list of failed checks was gone through and part of those answers were read in full. That showed four false alarms in the checks: advice to see a doctor counted as a prompt leak, an apostrophe read as a quote, short Russian explanations not recognised, two loanwords counted as Russian. The fixes apply to both models. They were made after seeing the answers. The 14 cases checked by then did not change; the drafts moved from 68% to 72% (Flash-Lite) and from 85% to 86% (3.8 Flash). Later the opposite was found too: one foreign letter inside a Kyrgyz word was missed. With that fixed, Flash-Lite lost 5 answers and 3.8 Flash lost none.
 - Where the models disagreed with a draft, the reviewer got a question and the expected answer was not changed. The author answered nine such questions: four times a model's variant was accepted, one line turned out not to be a mistake, and four times the draft stayed as it was.
-- The checks are the same code for every model, and human ratings are blind.
+- The checks are the same code for every model.
 - The idea comes from a smaller draft test set in the author's private app. No case, prompt or code was copied from it.
 
-This section will be updated when people rate the answers.
+A blind rating of the answers by one or two speakers can be added later without new model runs: `rate-export` makes the sheets.
 
 ## License
 
