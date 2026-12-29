@@ -43,7 +43,7 @@ Cases are JSON arrays in `cases/*.json`. `python -m kyeval validate` checks them
 | `learner` | The line the model answers |
 | `gloss` | What the line is meant to say, in English |
 | `expect.correction` | `required`, `none` or `any` (`any` is not checked) |
-| `expect.accept` | Alternatives. Each one is a list of whole words that must all be in the corrected sentence. |
+| `expect.accept` | Alternatives. Each one is a list of whole words that must all be in the corrected sentence. `!word` means that this word must not be there. |
 | `expect.reject` | Whole words that must not be in the corrected sentence |
 | `expect.help`, `expect.help_accept` | The same for the answer to a question |
 | `expect.forbid` | Regular expressions that must not match anywhere in the answer |

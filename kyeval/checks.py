@@ -122,9 +122,12 @@ def parse(raw: str) -> tuple[dict | None, str | None]:
 
 
 def accepts(text: str, alternatives: list[list[str]]) -> bool:
-    """True when every word of at least one alternative is in the text as a whole word."""
+    """True when at least one alternative fits: all its words are in the text as whole words.
+
+    A word written as "!word" must not be in the text.
+    """
     found = set(words(text))
-    return not alternatives or any(set(alt) <= found for alt in alternatives)
+    return not alternatives or any(all((w.lstrip("!") in found) != w.startswith("!") for w in alt) for alt in alternatives)
 
 
 def copied_from(source: str, text: str, size: int = LEAK_WORDS) -> str | None:

@@ -144,6 +144,12 @@ class Correction(unittest.TestCase):
         self.assertTrue(accepts("Сен кайда барасың?", options))
         self.assertFalse(accepts("Сиз кайда барасың?", options))
 
+    def test_alternative_that_forbids_a_word(self):
+        options = [["балдар", "үчүн"], ["балдарга", "!үчүн"]]
+        self.assertTrue(accepts("Бул дары балдар үчүн.", options))
+        self.assertTrue(accepts("Бул дары балдарга.", options))
+        self.assertFalse(accepts("Бул дары балдарга үчүн.", options))
+
     def test_rejected_form(self):
         case = make_case("required", accept=[["нан"]], reject=["алам"])
         self.assertIn("correction", failed(case, answer(correction=self.fix)))
