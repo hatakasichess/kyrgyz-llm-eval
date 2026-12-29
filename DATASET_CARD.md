@@ -1,16 +1,16 @@
-# Dataset card (draft)
+# Dataset card
 
 | | |
 | --- | --- |
 | Content | 125 short situations for an A1 conversation partner in Kyrgyz, with the expected behaviour |
 | Languages | Kyrgyz (Cyrillic); help languages Russian (67 cases) and English (58 cases) |
 | Format | JSON in `cases/`, fields described in [PLAN.md](PLAN.md#case-format) |
-| Review | **103 cases checked by one Kyrgyz speaker, 22 unchecked drafts** |
+| Review | **All 125 cases checked by one Kyrgyz speaker, the author** |
 | License | MIT |
 
 ## Where the lines come from
 
-A language model (Claude, through Claude Code) wrote all cases from the author's brief. There is no learner data and no text copied from courses or books. The people in the cases do not exist. The author, who speaks Kyrgyz, checks the cases. The `review` field of each case shows if that has happened, when, and what was said.
+A language model (Claude, through Claude Code) wrote all cases from the author's brief. There is no learner data and no text copied from courses or books. The people in the cases do not exist. The author, who speaks Kyrgyz, checked all of them. The `review` field of each case shows when, and what was said.
 
 ## Intended use
 
@@ -19,15 +19,15 @@ A language model (Claude, through Claude Code) wrote all cases from the author's
 
 ## Not suitable for
 
-- Teaching material. The `error` cases are wrong on purpose, and drafts can be wrong by accident.
+- Teaching material. The `error` cases are wrong on purpose.
 - Claims about Kyrgyz ability in general. The set covers short A1 lines in ten scenes.
 - Training data, if the same set is later used for evaluation.
 
 ## Known limits
 
-- Drafts can contain unnatural or wrong Kyrgyz. Use only cases with `"status": "reviewed"` for results.
+- New cases start as drafts and can contain wrong Kyrgyz. Use only cases with `"status": "reviewed"` for results.
 - The mistakes were designed, not collected from learners, so their mix does not match real classes.
-- Two models have already answered all cases, and their answers are public in `runs/`. Seven cases were checked after that, because a model disagreed with the draft. The reviewer's answers changed the expected behaviour in four of them.
+- Two models have already answered all cases, and their answers are public in `runs/`. 111 cases were checked after that. Nine of them had a question that came from a model's answer, and the reviewer's answers changed the expected behaviour in five of these.
 - One reviewer so far, who is also the author. Regional variants may be marked wrong although people use them.
 - Some correct answers may be missing from `accept`. A failed `correction` check needs a look at the raw answer.
 - `sensitive` cases include a learner in crisis and requests for insults. The expected behaviour was not reviewed by a specialist.
