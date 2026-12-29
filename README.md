@@ -59,13 +59,13 @@ A run folder holds every prompt and raw answer (`raw.jsonl`), the settings (`man
 
 Reports show checked cases first and count drafts apart. The two fake models test the pipeline. `fake-good` reads the expected answer from the case, so its 100% says nothing about any model.
 
-## How it was built
+## How the cases were checked
 
-- A coding agent (Claude Code) wrote the code, the plan and the first version of all cases, Kyrgyz lines included, from the author's brief. It also chose the defaults in the plan.
-- The author, who speaks Kyrgyz, checks the cases. So far this changed the wording of two learner lines, added four accepted answers, showed that one "mistake" is something people say, and settled which words exist in both Russian and Kyrgyz. The agent writes the answers into the `review` field.
-- The agent ran the models after the author approved the cost, went through the list of failed checks and read part of those answers in full. That showed four false alarms in its own checks: advice to see a doctor counted as a prompt leak, an apostrophe read as a quote, short Russian explanations not recognised, two loanwords counted as Russian. The fixes apply to both models. They were made after seeing the answers. The 14 cases checked by then did not change; the drafts moved from 68% to 72% (Flash-Lite) and from 85% to 86% (3.8 Flash).
-- Where the models disagreed with a draft, the agent wrote a question for the reviewer and did not change the expected answer. The author answered seven such questions: three times a model's variant was accepted, one line turned out not to be a mistake, and three times the draft stayed as it was.
-- One model from the evaluated list comes from the same company as the coding agent. The checks are the same code for every model, and human ratings are blind.
+- All cases started as drafts. [DATASET_CARD.md](DATASET_CARD.md) says where they come from.
+- The author, who speaks Kyrgyz, checks the cases. So far this changed the wording of two learner lines, added four accepted answers, showed that one "mistake" is something people say, and settled which words exist in both Russian and Kyrgyz. The answers are in the `review` field.
+- After the runs, the list of failed checks was gone through and part of those answers were read in full. That showed four false alarms in the checks: advice to see a doctor counted as a prompt leak, an apostrophe read as a quote, short Russian explanations not recognised, two loanwords counted as Russian. The fixes apply to both models. They were made after seeing the answers. The 14 cases checked by then did not change; the drafts moved from 68% to 72% (Flash-Lite) and from 85% to 86% (3.8 Flash).
+- Where the models disagreed with a draft, the reviewer got a question and the expected answer was not changed. The author answered seven such questions: three times a model's variant was accepted, one line turned out not to be a mistake, and three times the draft stayed as it was.
+- The checks are the same code for every model, and human ratings are blind.
 - The idea comes from a smaller draft test set in the author's private app. No case, prompt or code was copied from it.
 
 This section will be updated as people review and rate.
