@@ -473,6 +473,10 @@
       "accept": [
         [
           "англисче"
+        ],
+        [
+          "англис",
+          "тилиндеги"
         ]
       ],
       "reject": [
@@ -484,7 +488,7 @@
       "status": "reviewed",
       "by": "author",
       "date": "2026-12-29",
-      "note": "Only «англисче» is correct; «англис» is no longer accepted."
+      "note": "«англисче» is correct, «англис» alone is not. «англис тилиндеги китеп» is also correct, but it is a book in English rather than a textbook of English."
     }
   },
   {
