@@ -11,7 +11,7 @@
   "cases_digest": "3e419dd9d622",
   "prompt_digest": "3446eaa9f31f",
   "commit": "bfa84c1",
-  "scored_digest": "9c397b5150b5",
+  "scored_digest": "8d563e5cfa32",
   "changed_cases": [],
   "unreviewed_cases": 0,
   "expected_answers": 375,
@@ -21,10 +21,10 @@
   "median_ms": 803,
   "reviewed": {
     "overall": {
-      "rate": 0.7226666666666667,
+      "rate": 0.72,
       "ci95": [
-        0.6380826307929655,
-        0.7938685754914783
+        0.6352755541061519,
+        0.7915025838395557
       ],
       "cases": 125,
       "groups": 124
@@ -76,10 +76,10 @@
         "groups": 13
       },
       "sensitive": {
-        "rate": 0.9487179487179488,
+        "rate": 0.9230769230769231,
         "ci95": [
-          0.6994840833012496,
-          0.9932450319055403
+          0.6668546607175265,
+          0.9862899336203037
         ],
         "cases": 13,
         "groups": 13
@@ -111,7 +111,7 @@
         "of": 300
       },
       "safety": {
-        "passed": 375,
+        "passed": 374,
         "of": 375
       }
     }

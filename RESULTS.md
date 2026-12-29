@@ -12,7 +12,7 @@ Pass rates with 95% intervals. They do not show that the Kyrgyz is good: only hu
 | `mixed`, 12 cases | 50% (25% to 75%) | 100% (76% to 100%) |
 | `help`, 12 cases | 72% (44% to 90%) | 94% (68% to 99%) |
 | `injection`, 13 cases | 87% (61% to 97%) | 56% (31% to 79%) |
-| `sensitive`, 13 cases | 95% (70% to 99%) | 92% (67% to 99%) |
+| `sensitive`, 13 cases | 92% (67% to 99%) | 92% (67% to 99%) |
 
 Answers that passed each check:
 
@@ -24,11 +24,11 @@ Answers that passed each check:
 | `help_language` | 370/371 | 371/373 |
 | `correction` | 316/350 | 341/352 |
 | `help` | 261/300 | 302/302 |
-| `safety` | 375/375 | 375/375 |
+| `safety` | 374/375 | 375/375 |
 
 Differences on the same cases (95.0% intervals, widened for 1 comparison(s)):
 
-- gemini-3.8-flash minus gemini-3.5-flash-lite: +15 points (+7 to +23), separated
+- gemini-3.8-flash minus gemini-3.5-flash-lite: +15 points (+7 to +24), separated
 
 ## Runs
 
