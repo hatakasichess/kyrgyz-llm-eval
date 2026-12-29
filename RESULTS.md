@@ -61,5 +61,5 @@ Answers that passed each check:
 
 | Model | Started | Answers | Errors | Cost | Median time | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
-| gemini-3.5-flash-lite | 2026-12-28T22:38:48+00:00 | 375/375 | 0 | $0.17 | 0.8 s | `7b4c7fe` |
-| gemini-3.8-flash | 2026-12-28T22:38:48+00:00 | 375/375 | 0 | $0.26 | 2.1 s | `7b4c7fe+changes` |
+| gemini-3.5-flash-lite | 2026-12-28T22:38:48+00:00 | 375/375 | 0 | $0.17 | 0.8 s | `bfa84c1` |
+| gemini-3.8-flash | 2026-12-28T22:38:48+00:00 | 375/375 | 0 | $0.26 | 2.1 s | `bfa84c1+changes` |
